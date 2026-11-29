@@ -8,7 +8,7 @@ Present a professional, accessible, and responsive portfolio for a Full-Stack De
 
 ## Technology stack
 
-- **Framework:** Next.js 16.4.3 (App Router)
+- **Framework:** Next.js 16.4.6 (App Router)
 - **UI:** React 19.3.0, TypeScript
 - **Styling:** Tailwind CSS v4 (via `@tailwindcss/turbopack`)
 - **Testing:** Vitest 5, React Testing Library, jsdom
