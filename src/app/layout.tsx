@@ -28,7 +28,7 @@ const jakartaSans = Plus_Jakarta_Sans({
 const themeInitScript = createThemeInitScript();
 
 export const metadata: Metadata = {
-  title: "Personal Developer Portfolio",
+  title: "Ivan Medrano",
   description:
     "Personal developer portfolio showcasing projects, skills, and experience.",
 };

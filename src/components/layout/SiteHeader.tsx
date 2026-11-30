@@ -61,9 +61,9 @@ export default function SiteHeader() {
         <Link
           href="/"
           className="min-w-0 break-words font-semibold tracking-tight text-foreground underline-offset-4 hover:underline"
-          aria-label="Personal Developer Portfolio"
+          aria-label="Ivan Medrano"
         >
-          Personal Developer Portfolio
+          Ivan Medrano
         </Link>
 
         {/* Desktop navigation */}
