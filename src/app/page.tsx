@@ -8,14 +8,14 @@ export default function Home() {
     >
       <div className="mx-auto w-full max-w-content">
         <div className="max-w-4xl motion-safe:animate-hero-reveal">
-          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            <span aria-hidden="true" className="h-px w-8 bg-accent" />
+          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-brand">
+            <span aria-hidden="true" className="h-px w-8 bg-brand" />
             Full-Stack Developer
           </p>
 
           <h1
             id="home-heading"
-            className="break-words text-balance text-[clamp(2.5rem,7vw,4.75rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
+            className="break-words text-balance text-[clamp(2.5rem,7vw,4.75rem)] font-display font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
           >
             Building thoughtful digital experiences.
           </h1>
@@ -28,7 +28,7 @@ export default function Home() {
           <div className="mt-10 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:flex-wrap">
             <Link
               href="/projects"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-foreground px-6 py-3 text-center text-sm font-medium text-background transition-colors hover:bg-accent hover:text-accent-ink sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
             >
               Explore Projects
             </Link>

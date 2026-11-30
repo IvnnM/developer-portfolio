@@ -3,10 +3,8 @@ import type { Project } from "@/data/portfolio";
 
 export default function ProjectCard({
   project,
-  index,
 }: {
   project: Project;
-  index: number;
 }) {
   const titleId = `project-${project.slug}-title`;
 
@@ -18,16 +16,10 @@ export default function ProjectCard({
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.55fr)] lg:gap-12">
         <div className="flex min-w-0 flex-col items-start">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand">
               Featured Project
             </p>
-            <span aria-hidden="true" className="h-px w-8 bg-accent" />
-            <span
-              aria-hidden="true"
-              className="font-mono text-xs tracking-[0.15em] text-muted"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
+            <span aria-hidden="true" className="h-px w-8 bg-brand" />
           </div>
 
           <h2
@@ -47,7 +39,7 @@ export default function ProjectCard({
 
           <Link
             href={`/projects/${project.slug}`}
-            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-accent hover:text-accent-ink"
+            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90"
           >
             Read the case study{" "}
             <span className="sr-only">for {project.title}</span>
@@ -67,7 +59,7 @@ export default function ProjectCard({
             {project.technologies.map((technology) => (
               <li
                 key={technology}
-                className="max-w-full break-words rounded-full border border-line bg-background px-3 py-1 text-sm leading-normal text-foreground"
+                className="max-w-full break-words rounded-full border border-skill-border bg-background px-3 py-1 text-sm leading-normal text-foreground"
               >
                 {technology}
               </li>

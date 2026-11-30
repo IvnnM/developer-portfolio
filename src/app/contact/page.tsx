@@ -16,15 +16,18 @@ export default function ContactPage() {
     kind: "idle",
     message: "",
   });
+  const [isCopying, setIsCopying] = useState(false);
 
   async function handleCopyEmail() {
     setCopyStatus({ kind: "idle", message: "" });
+    setIsCopying(true);
 
     if (!navigator.clipboard) {
       setCopyStatus({
         kind: "error",
         message: "Clipboard access is not available in this browser.",
       });
+      setIsCopying(false);
       return;
     }
 
@@ -36,6 +39,8 @@ export default function ContactPage() {
         kind: "error",
         message: "Failed to copy email address. Please copy it manually.",
       });
+    } finally {
+      setIsCopying(false);
     }
   }
 
@@ -48,7 +53,7 @@ export default function ContactPage() {
         <header className="max-w-3xl">
           <h1
             id="contact-heading"
-            className="break-words text-balance text-[clamp(2.5rem,6vw,4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
+            className="break-words text-balance text-[clamp(2.5rem,6vw,4rem)] font-display font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
           >
             Contact
           </h1>
@@ -64,16 +69,24 @@ export default function ContactPage() {
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href={`mailto:${EMAIL}`}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-foreground px-6 py-3 text-center text-sm font-medium text-background transition-colors hover:bg-accent hover:text-accent-ink sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
             >
               {EMAIL}
             </a>
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto"
+              disabled={isCopying}
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Copy Email
+              {isCopying ? (
+                <>
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
+                  Copying…
+                </>
+              ) : (
+                "Copy Email"
+              )}
             </button>
             <a
               href={GITHUB_URL}
@@ -97,7 +110,7 @@ export default function ContactPage() {
             role="status"
             aria-live="polite"
             className={`mt-6 text-sm ${
-              copyStatus.kind === "success" ? "text-accent" : "text-muted"
+              copyStatus.kind === "success" ? "text-brand" : "text-muted"
             }`}
           >
             {copyStatus.message}

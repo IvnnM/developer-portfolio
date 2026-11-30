@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import {
   aboutParagraphs,
   education,
@@ -19,14 +20,9 @@ export default function AboutPage() {
     >
       <div className="mx-auto w-full max-w-content">
         <header className="max-w-4xl motion-safe:animate-hero-reveal">
-          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            <span aria-hidden="true" className="h-px w-8 bg-accent" />
-            Full-Stack Developer
-          </p>
-
           <h1
             id="about-heading"
-            className="break-words text-balance text-[clamp(2.5rem,6vw,4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
+            className="break-words text-balance text-[clamp(2.5rem,6vw,4rem)] font-display font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
           >
             About
           </h1>
@@ -40,15 +36,17 @@ export default function AboutPage() {
 
         <div className="mt-14 grid gap-12 border-t border-line pt-12 lg:mt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:pt-14">
           <section aria-labelledby="education-heading">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-6 bg-accent" />
-              <h2
-                id="education-heading"
-                className="break-words font-mono text-sm uppercase tracking-[0.2em] text-accent"
-              >
-                Education
-              </h2>
-            </div>
+            <ScrollReveal delay={100}>
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-6 bg-brand" />
+                <h2
+                  id="education-heading"
+                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-brand"
+                >
+                  Education
+                </h2>
+              </div>
+            </ScrollReveal>
 
             <div className="mt-6 border-l border-line pl-5 sm:pl-6">
               <h3 className="break-words text-xl font-semibold tracking-tight text-foreground">
@@ -65,15 +63,17 @@ export default function AboutPage() {
           </section>
 
           <section aria-labelledby="skills-heading">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-6 bg-accent" />
-              <h2
-                id="skills-heading"
-                className="break-words font-mono text-sm uppercase tracking-[0.2em] text-accent"
-              >
-                Skills
-              </h2>
-            </div>
+            <ScrollReveal delay={200}>
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-6 bg-brand" />
+                <h2
+                  id="skills-heading"
+                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-brand"
+                >
+                  Skills
+                </h2>
+              </div>
+            </ScrollReveal>
 
             <div className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
               {skillCategories.map((category) => {
@@ -95,7 +95,7 @@ export default function AboutPage() {
                       {category.skills.map((skill) => (
                         <li
                           key={skill}
-                          className="max-w-full break-words rounded-full border border-line bg-surface px-3 py-1 text-sm leading-normal text-foreground"
+                          className="max-w-full break-words rounded-full border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
                         >
                           {skill}
                         </li>

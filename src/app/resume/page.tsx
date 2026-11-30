@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import {
   aboutParagraphs,
   education,
@@ -25,10 +26,10 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-center gap-3">
-      <span aria-hidden="true" className="h-px w-6 bg-accent" />
+      <span aria-hidden="true" className="h-px w-6 bg-brand" />
       <h2
         id={id}
-        className="break-words font-mono text-sm uppercase tracking-[0.2em] text-accent"
+        className="break-words font-mono text-sm uppercase tracking-[0.2em] text-brand"
       >
         {children}
       </h2>
@@ -44,8 +45,8 @@ export default function ResumePage() {
     >
       <div className="mx-auto w-full max-w-content">
         <header className="max-w-4xl motion-safe:animate-hero-reveal">
-          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            <span aria-hidden="true" className="h-px w-8 bg-accent" />
+          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-brand">
+            <span aria-hidden="true" className="h-px w-8 bg-brand" />
             Résumé
           </p>
 
@@ -53,7 +54,7 @@ export default function ResumePage() {
             <div className="min-w-0">
               <h1
                 id="resume-heading"
-                className="break-words text-balance text-[clamp(2.5rem,6vw,4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
+                className="break-words text-balance text-[clamp(2.5rem,6vw,4rem)] font-display font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
               >
                 {profile.name}
               </h1>
@@ -66,7 +67,7 @@ export default function ResumePage() {
               href={RESUME_PDF_PATH}
               download={RESUME_PDF_FILENAME}
               type="application/pdf"
-              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-full bg-foreground px-6 py-3 text-center text-sm font-medium text-background transition-colors hover:bg-accent hover:text-accent-ink sm:w-auto"
+              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-full bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
             >
               Download Résumé
               <span className="sr-only"> (PDF)</span>
@@ -77,9 +78,11 @@ export default function ResumePage() {
         <div className="mt-14 grid gap-12 border-t border-line pt-12 lg:mt-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:pt-14">
           <div className="space-y-14">
             <section aria-labelledby="summary-heading">
-              <SectionHeading id="summary-heading">
-                Professional Summary
-              </SectionHeading>
+              <ScrollReveal delay={100}>
+                <SectionHeading id="summary-heading">
+                  Professional Summary
+                </SectionHeading>
+              </ScrollReveal>
 
               <div className="mt-6 max-w-3xl space-y-5 text-pretty text-base leading-relaxed text-muted sm:text-lg">
                 {aboutParagraphs.map((paragraph) => (
@@ -89,9 +92,11 @@ export default function ResumePage() {
             </section>
 
             <section aria-labelledby="experience-heading">
-              <SectionHeading id="experience-heading">
-                Professional Experience
-              </SectionHeading>
+              <ScrollReveal delay={200}>
+                <SectionHeading id="experience-heading">
+                  Professional Experience
+                </SectionHeading>
+              </ScrollReveal>
 
               <ol
                 role="list"
@@ -105,7 +110,7 @@ export default function ResumePage() {
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute left-0 top-2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-background bg-accent"
+                      className="absolute left-0 top-2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-background bg-brand"
                     />
 
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
@@ -130,7 +135,7 @@ export default function ResumePage() {
                       {entry.achievements.map((achievement) => (
                         <li
                           key={achievement}
-                          className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-accent"
+                          className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-brand"
                         >
                           {achievement}
                         </li>
@@ -144,9 +149,11 @@ export default function ResumePage() {
 
           <div className="space-y-14">
             <section aria-labelledby="skills-heading">
-              <SectionHeading id="skills-heading">
-                Technical Skills
-              </SectionHeading>
+              <ScrollReveal delay={300}>
+                <SectionHeading id="skills-heading">
+                  Technical Skills
+                </SectionHeading>
+              </ScrollReveal>
 
               <div className="mt-6 space-y-6">
                 {skillCategories.map((category) => {
@@ -168,7 +175,7 @@ export default function ResumePage() {
                         {category.skills.map((skill) => (
                           <li
                             key={skill}
-                            className="max-w-full break-words rounded-full border border-line bg-surface px-3 py-1 text-sm leading-normal text-foreground"
+                            className="max-w-full break-words rounded-full border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
                           >
                             {skill}
                           </li>
@@ -181,7 +188,9 @@ export default function ResumePage() {
             </section>
 
             <section aria-labelledby="education-heading">
-              <SectionHeading id="education-heading">Education</SectionHeading>
+              <ScrollReveal delay={400}>
+                <SectionHeading id="education-heading">Education</SectionHeading>
+              </ScrollReveal>
 
               <div className="mt-6 border-l border-line pl-5 sm:pl-6">
                 <h3 className="break-words text-lg font-semibold tracking-tight text-foreground">

@@ -16,14 +16,14 @@ export default function ProjectsPage() {
     >
       <div className="mx-auto w-full max-w-content">
         <header className="max-w-3xl motion-safe:animate-hero-reveal">
-          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            <span aria-hidden="true" className="h-px w-8 bg-accent" />
+          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-brand">
+            <span aria-hidden="true" className="h-px w-8 bg-brand" />
             Selected Work
           </p>
 
           <h1
             id="projects-heading"
-            className="break-words text-balance text-[clamp(2.5rem,6vw,4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
+            className="break-words text-balance text-[clamp(2.5rem,6vw,4rem)] font-display font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
           >
             Projects
           </h1>
@@ -35,8 +35,8 @@ export default function ProjectsPage() {
         </header>
 
         <div className="mt-12 flex flex-col gap-6 sm:mt-14">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} />
+          {projects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
       </div>

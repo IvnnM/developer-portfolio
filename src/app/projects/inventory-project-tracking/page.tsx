@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import ProjectVisualPlaceholder from "@/components/projects/ProjectVisualPlaceholder";
 import {
   inventoryProject,
@@ -46,14 +47,14 @@ export default function InventoryProjectTrackingPage() {
         </nav>
 
         <header className="mt-10 max-w-4xl motion-safe:animate-hero-reveal">
-          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            <span aria-hidden="true" className="h-px w-8 bg-accent" />
+          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-brand">
+            <span aria-hidden="true" className="h-px w-8 bg-brand" />
             Case Study
           </p>
 
           <h1
             id="case-study-heading"
-            className="break-words text-balance text-[clamp(2.5rem,6vw,4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
+            className="break-words text-balance text-[clamp(2.5rem,6vw,4rem)] font-display font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
           >
             {inventoryProject.title}
           </h1>
@@ -88,15 +89,17 @@ export default function InventoryProjectTrackingPage() {
         >
           <div className="grid gap-4 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:items-end lg:gap-12">
             <div>
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-6 bg-accent" />
-                <h2
-                  id="preview-heading"
-                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-accent"
-                >
-                  Project Preview
-                </h2>
-              </div>
+              <ScrollReveal delay={100}>
+                <div className="flex items-center gap-3">
+                  <span aria-hidden="true" className="h-px w-6 bg-brand" />
+                  <h2
+                    id="preview-heading"
+                    className="break-words font-mono text-sm uppercase tracking-[0.2em] text-brand"
+                  >
+                    Project Preview
+                  </h2>
+                </div>
+              </ScrollReveal>
             </div>
             <p className="max-w-2xl text-pretty text-base leading-relaxed text-muted">
               These are temporary, illustrative placeholders while sanitized
@@ -112,17 +115,19 @@ export default function InventoryProjectTrackingPage() {
           </div>
         </section>
 
-        <div className="mt-16 max-w-4xl space-y-14 border-t border-line pt-12 sm:mt-20 sm:space-y-16 sm:pt-14">
+<div className="mt-16 max-w-4xl space-y-14 border-t border-line pt-12 sm:mt-20 sm:space-y-16 sm:pt-14">
           <section aria-labelledby="role-heading">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-6 bg-accent" />
-              <h2
-                id="role-heading"
-                className="break-words font-mono text-sm uppercase tracking-[0.2em] text-accent"
-              >
-                My Role &amp; Contributions
-              </h2>
-            </div>
+            <ScrollReveal delay={100}>
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-6 bg-brand" />
+                <h2
+                  id="role-heading"
+                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-brand"
+                >
+                  My Role & Contributions
+                </h2>
+              </div>
+            </ScrollReveal>
 
             <div className="mt-6 space-y-4 text-pretty text-base leading-relaxed text-muted sm:text-lg">
               {role.intro.map((paragraph) => (
@@ -139,7 +144,7 @@ export default function InventoryProjectTrackingPage() {
               {role.contributions.map((contribution) => (
                 <li
                   key={contribution}
-                  className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-accent"
+                  className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-brand"
                 >
                   {contribution}
                 </li>
@@ -148,15 +153,17 @@ export default function InventoryProjectTrackingPage() {
           </section>
 
           <section aria-labelledby="problem-heading">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-6 bg-accent" />
-              <h2
-                id="problem-heading"
-                className="break-words font-mono text-sm uppercase tracking-[0.2em] text-accent"
-              >
-                The Problem
-              </h2>
-            </div>
+            <ScrollReveal delay={200}>
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-6 bg-brand" />
+                <h2
+                  id="problem-heading"
+                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-brand"
+                >
+                  The Problem
+                </h2>
+              </div>
+            </ScrollReveal>
 
             <div className="mt-6 space-y-4 text-pretty text-base leading-relaxed text-muted sm:text-lg">
               {problem.intro.map((paragraph) => (
@@ -188,15 +195,17 @@ export default function InventoryProjectTrackingPage() {
           </section>
 
           <section aria-labelledby="solution-heading">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-6 bg-accent" />
-              <h2
-                id="solution-heading"
-                className="break-words font-mono text-sm uppercase tracking-[0.2em] text-accent"
-              >
-                The Solution
-              </h2>
-            </div>
+            <ScrollReveal delay={300}>
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-6 bg-brand" />
+                <h2
+                  id="solution-heading"
+                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-brand"
+                >
+                  The Solution
+                </h2>
+              </div>
+            </ScrollReveal>
 
             <div className="mt-6 space-y-4 text-pretty text-base leading-relaxed text-muted sm:text-lg">
               {solution.intro.map((paragraph) => (
@@ -226,15 +235,17 @@ export default function InventoryProjectTrackingPage() {
           </section>
 
           <section aria-labelledby="features-heading">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-6 bg-accent" />
-              <h2
-                id="features-heading"
-                className="break-words font-mono text-sm uppercase tracking-[0.2em] text-accent"
-              >
-                Highlighted Features
-              </h2>
-            </div>
+            <ScrollReveal delay={400}>
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-6 bg-brand" />
+                <h2
+                  id="features-heading"
+                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-brand"
+                >
+                  Highlighted Features
+                </h2>
+              </div>
+            </ScrollReveal>
 
             <ul
               aria-label="Highlighted features"
@@ -258,15 +269,17 @@ export default function InventoryProjectTrackingPage() {
           </section>
 
           <section aria-labelledby="outcomes-heading">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-6 bg-accent" />
-              <h2
-                id="outcomes-heading"
-                className="break-words font-mono text-sm uppercase tracking-[0.2em] text-accent"
-              >
-                Project Outcomes
-              </h2>
-            </div>
+            <ScrollReveal delay={500}>
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-6 bg-brand" />
+                <h2
+                  id="outcomes-heading"
+                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-brand"
+                >
+                  Project Outcomes
+                </h2>
+              </div>
+            </ScrollReveal>
 
             <p className="mt-6 text-pretty text-base leading-relaxed text-muted sm:text-lg">
               {outcomes.intro}
