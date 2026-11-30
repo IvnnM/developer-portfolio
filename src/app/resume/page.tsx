@@ -75,7 +75,7 @@ export default function ResumePage() {
           </div>
         </header>
 
-        <div className="mt-14 grid gap-12 border-t border-line pt-12 lg:mt-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:pt-14">
+        <div className="mt-12 sm:mt-14 grid gap-12 border-t border-line pt-12 lg:mt-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:pt-14">
           <div className="space-y-14">
             <section aria-labelledby="summary-heading">
               <ScrollReveal delay={100}>
@@ -106,7 +106,7 @@ export default function ResumePage() {
                 {experience.map((entry) => (
                   <li
                     key={`${entry.role}-${entry.company}`}
-                    className="relative pb-10 pl-5 last:pb-0 sm:pl-6"
+                    className="relative pb-12 pl-6 last:pb-0 sm:pl-8"
                   >
                     <span
                       aria-hidden="true"
@@ -130,7 +130,7 @@ export default function ResumePage() {
 
                     <ul
                       role="list"
-                      className="mt-4 list-none space-y-3 text-sm leading-relaxed text-muted sm:text-base"
+                      className="mt-5 list-none space-y-3 text-sm leading-relaxed text-muted sm:text-base"
                     >
                       {entry.achievements.map((achievement) => (
                         <li
@@ -155,7 +155,7 @@ export default function ResumePage() {
                 </SectionHeading>
               </ScrollReveal>
 
-              <div className="mt-6 space-y-6">
+              <div className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
                 {skillCategories.map((category) => {
                   const headingId = `${category.id}-heading`;
 
@@ -170,7 +170,7 @@ export default function ResumePage() {
                       <ul
                         role="list"
                         aria-labelledby={headingId}
-                        className="mt-3 flex flex-wrap gap-2"
+                        className="mt-4 flex flex-wrap gap-2"
                       >
                         {category.skills.map((skill) => (
                           <li

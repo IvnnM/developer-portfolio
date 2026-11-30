@@ -36,7 +36,7 @@ export default function ExperiencePage() {
         <ol
           role="list"
           aria-label="Professional experience timeline"
-          className="mt-14 max-w-4xl list-none border-l border-line sm:mt-16"
+          className="mt-12 sm:mt-14 max-w-4xl list-none border-l border-line"
         >
           {experience.map((entry) => (
             <li

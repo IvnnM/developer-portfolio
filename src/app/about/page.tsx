@@ -20,6 +20,11 @@ export default function AboutPage() {
     >
       <div className="mx-auto w-full max-w-content">
         <header className="max-w-4xl motion-safe:animate-hero-reveal">
+          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-brand">
+            <span aria-hidden="true" className="h-px w-8 bg-brand" />
+            Background & Skills
+          </p>
+
           <h1
             id="about-heading"
             className="break-words text-balance text-[clamp(2.5rem,6vw,4rem)] font-display font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
@@ -34,7 +39,7 @@ export default function AboutPage() {
           </div>
         </header>
 
-        <div className="mt-14 grid gap-12 border-t border-line pt-12 lg:mt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:pt-14">
+        <div className="mt-12 sm:mt-14 grid gap-12 border-t border-line pt-12 lg:mt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:pt-14">
           <section aria-labelledby="education-heading">
             <ScrollReveal delay={100}>
               <div className="flex items-center gap-3">

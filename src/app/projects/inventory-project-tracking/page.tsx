@@ -75,7 +75,7 @@ export default function InventoryProjectTrackingPage() {
             {inventoryProject.technologies.map((technology) => (
               <li
                 key={technology}
-                className="max-w-full break-words rounded-full border border-line bg-surface px-3 py-1 text-sm leading-normal text-foreground"
+                className="max-w-full break-words rounded-full border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
               >
                 {technology}
               </li>
@@ -115,7 +115,7 @@ export default function InventoryProjectTrackingPage() {
           </div>
         </section>
 
-<div className="mt-16 max-w-4xl space-y-14 border-t border-line pt-12 sm:mt-20 sm:space-y-16 sm:pt-14">
+<div className="mt-14 max-w-4xl space-y-14 border-t border-line pt-12 sm:mt-16 sm:space-y-16 sm:pt-14">
           <section aria-labelledby="role-heading">
             <ScrollReveal delay={100}>
               <div className="flex items-center gap-3">
@@ -139,7 +139,7 @@ export default function InventoryProjectTrackingPage() {
             <ul
               aria-label="Key contributions"
               role="list"
-              className="mt-5 list-none space-y-3 text-base leading-relaxed text-muted"
+              className="mt-6 list-none space-y-3 text-base leading-relaxed text-muted"
             >
               {role.contributions.map((contribution) => (
                 <li
@@ -174,7 +174,7 @@ export default function InventoryProjectTrackingPage() {
             <ul
               aria-label="Operational challenges"
               role="list"
-              className="mt-6 list-none space-y-4 text-base leading-relaxed text-muted"
+              className="mt-5 list-none space-y-3 text-base leading-relaxed text-muted"
             >
               {problem.challenges.map((challenge) => (
                 <li
@@ -217,7 +217,7 @@ export default function InventoryProjectTrackingPage() {
             <ul
               aria-label="QR code-based features"
               role="list"
-              className="mt-5 list-none space-y-4 text-base leading-relaxed text-muted"
+              className="mt-5 list-none space-y-3 text-base leading-relaxed text-muted"
             >
               {solution.qrFeatures.map((feature) => (
                 <li key={feature.title} className="border-l border-line pl-5">
@@ -255,7 +255,7 @@ export default function InventoryProjectTrackingPage() {
               {features.map((feature) => (
                 <li
                   key={feature.title}
-                  className="border border-line bg-surface p-6"
+                  className="border border-line bg-surface p-6 sm:p-8 lg:p-10"
                 >
                   <h3 className="break-words text-lg font-semibold tracking-tight text-foreground">
                     {feature.title}
@@ -288,7 +288,7 @@ export default function InventoryProjectTrackingPage() {
             <ul
               aria-label="Operational improvements"
               role="list"
-              className="mt-6 list-none space-y-4 text-base leading-relaxed text-muted"
+              className="mt-5 list-none space-y-3 text-base leading-relaxed text-muted"
             >
               {outcomes.improvements.map((improvement) => (
                 <li

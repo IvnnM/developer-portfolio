@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <section
       aria-labelledby="home-heading"
-      className="flex flex-1 items-center bg-background px-6 py-20 sm:py-24 lg:py-32"
+      className="flex flex-1 flex-col bg-background px-6 py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-content">
         <div className="max-w-4xl motion-safe:animate-hero-reveal">
@@ -25,7 +25,7 @@ export default function Home() {
             usability, performance, and maintainability.
           </p>
 
-          <div className="mt-10 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:flex-wrap">
+          <div className="mt-12 sm:mt-14 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/projects"
               className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"

@@ -34,7 +34,7 @@ export default function ProjectsPage() {
           </p>
         </header>
 
-        <div className="mt-12 flex flex-col gap-6 sm:mt-14">
+        <div className="mt-12 sm:mt-14 flex flex-col gap-6">
           {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
