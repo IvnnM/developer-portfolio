@@ -67,7 +67,7 @@ export default function ResumePage() {
               href={RESUME_PDF_PATH}
               download={RESUME_PDF_FILENAME}
               type="application/pdf"
-              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-full bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
+              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
             >
               Download Résumé
               <span className="sr-only"> (PDF)</span>
@@ -175,7 +175,7 @@ export default function ResumePage() {
                         {category.skills.map((skill) => (
                           <li
                             key={skill}
-                            className="max-w-full break-words rounded-full border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
+                            className="max-w-full break-words rounded-lg border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
                           >
                             {skill}
                           </li>

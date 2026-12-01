@@ -74,7 +74,7 @@ export default function ContactPage() {
           <div className="mt-12 sm:mt-14 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href={`mailto:${EMAIL}`}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
             >
               {EMAIL}
             </a>
@@ -82,7 +82,7 @@ export default function ContactPage() {
               type="button"
               onClick={handleCopyEmail}
               disabled={isCopying}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isCopying ? (
                 <>
@@ -97,7 +97,7 @@ export default function ContactPage() {
               href={GITHUB_URL}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto"
             >
               GitHub
             </a>
@@ -105,7 +105,7 @@ export default function ContactPage() {
               href={LINKEDIN_URL}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto"
             >
               LinkedIn
             </a>

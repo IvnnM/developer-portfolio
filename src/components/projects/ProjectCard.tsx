@@ -39,7 +39,7 @@ export default function ProjectCard({
 
           <Link
             href={`/projects/${project.slug}`}
-            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90"
+            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90"
           >
             Read the case study{" "}
             <span className="sr-only">for {project.title}</span>

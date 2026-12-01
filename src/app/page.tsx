@@ -28,13 +28,13 @@ export default function Home() {
           <div className="mt-12 sm:mt-14 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/projects"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
             >
               Explore Projects
             </Link>
             <Link
               href="/contact"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto"
             >
               Get in Touch
             </Link>

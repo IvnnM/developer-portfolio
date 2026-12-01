@@ -75,7 +75,7 @@ export default function InventoryProjectTrackingPage() {
             {inventoryProject.technologies.map((technology) => (
               <li
                 key={technology}
-                className="max-w-full break-words rounded-full border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
+                className="max-w-full break-words rounded-lg border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
               >
                 {technology}
               </li>
@@ -312,7 +312,7 @@ export default function InventoryProjectTrackingPage() {
         <footer className="mt-16 border-t border-line pt-8">
           <Link
             href="/projects"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-control-line px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-control-line px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface"
           >
             <span aria-hidden="true">←</span>
             Back to projects

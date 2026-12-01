@@ -100,7 +100,7 @@ export default function AboutPage() {
                       {category.skills.map((skill) => (
                         <li
                           key={skill}
-                          className="max-w-full break-words rounded-full border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
+                          className="max-w-full break-words rounded-lg border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
                         >
                           {skill}
                         </li>
