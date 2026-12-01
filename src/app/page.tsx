@@ -8,8 +8,8 @@ export default function Home() {
     >
       <div className="mx-auto w-full max-w-content">
         <div className="max-w-4xl motion-safe:animate-hero-reveal">
-          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-brand">
-<span aria-hidden="true" className="h-px w-8 bg-brand" />
+          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-muted">
+            <span aria-hidden="true" className="h-px w-8 bg-muted" />
             Full-Stack Developer
           </p>
 

@@ -15,8 +15,8 @@ export default function ExperiencePage() {
     >
       <div className="mx-auto w-full max-w-content">
         <header className="max-w-3xl motion-safe:animate-hero-reveal">
-          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-brand">
-            <span aria-hidden="true" className="h-px w-8 bg-brand" />
+          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-muted">
+            <span aria-hidden="true" className="h-px w-8 bg-muted" />
             Career
           </p>
 
@@ -45,7 +45,7 @@ export default function ExperiencePage() {
             >
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-background bg-brand"
+                className="absolute left-0 top-2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-background bg-muted"
               />
 
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
@@ -70,7 +70,7 @@ export default function ExperiencePage() {
                 {entry.achievements.map((achievement) => (
                   <li
                     key={achievement}
-                    className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-brand"
+                    className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-muted"
                   >
                     {achievement}
                   </li>

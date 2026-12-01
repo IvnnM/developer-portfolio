@@ -50,9 +50,9 @@ export default function ContactPage() {
       className="flex flex-1 flex-col bg-background px-6 py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-content">
-        <header className="max-w-3xl">
-          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-brand">
-            <span aria-hidden="true" className="h-px w-8 bg-brand" />
+        <header className="max-w-3xl motion-safe:animate-hero-reveal">
+          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-muted">
+            <span aria-hidden="true" className="h-px w-8 bg-muted" />
             Get in Touch
           </p>
 
@@ -115,7 +115,7 @@ export default function ContactPage() {
             role="status"
             aria-live="polite"
             className={`mt-6 text-sm ${
-              copyStatus.kind === "success" ? "text-brand" : "text-muted"
+              copyStatus.kind === "success" ? "text-signal-success" : "text-muted"
             }`}
           >
             {copyStatus.message}

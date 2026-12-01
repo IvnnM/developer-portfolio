@@ -16,10 +16,10 @@ export default function ProjectCard({
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.55fr)] lg:gap-12">
         <div className="flex min-w-0 flex-col items-start">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
               Featured Project
             </p>
-            <span aria-hidden="true" className="h-px w-8 bg-brand" />
+            <span aria-hidden="true" className="h-px w-8 bg-muted" />
           </div>
 
           <h2

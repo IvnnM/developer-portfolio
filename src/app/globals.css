@@ -1,38 +1,51 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — Logistics & Code
+ * Design tokens — The Waybill
  *
- * A compact, contrast-conscious palette rooted in the portfolio's subject matter:
- * logistics, warehouse operations, QR-code workflows, Philippines/US cross-border work.
- * Every token pair meets WCAG 2.2 AA for its role (text >= 4.5:1; UI boundaries >= 3:1).
+ * A compact, contrast-conscious palette rooted in the printed waybill — the
+ * document that accompanies freight from origin to destination. Warm paper,
+ * barcode-black text, routing-blue codes, and a priority-amber stamp used
+ * sparingly. Every token pair meets WCAG 2.2 AA for its role
+ * (text >= 4.5:1; UI boundaries >= 3:1).
  *
  * Light theme rationale:
- *   --brand: #1e1b4b (deep indigo) — shipping-container night, primary brand
- *   --accent: #d97706 (warm amber) — warehouse sodium vapor, CTAs & highlights
- *   --brand-ink / --accent-ink: white on both
+ *   --background: #fafaf9 (Packing Slip White) — page background
+ *   --foreground: #1c1c1e (Barcode Black) — primary text
+ *   --brand: #1e3a8a (Routing Blue) — interactive elements only
+ *   --accent: #b45309 (Priority Amber) — single most important CTA per page
+ *   --brand-ink / --accent-ink: white on both fills
+ *   Signal colors (#15803d / #b91c1c / #b45309) for functional status only.
  *
- * Dark theme rationale (inverted luminance, same hue):
- *   --brand: #818cf8 (light indigo) — container lights at distance
- *   --accent: #fbbf24 (bright amber) — warning beacons, CTAs & highlights
+ * Dark theme rationale (re-lit dock, not an inversion):
+ *   --background: #0c0c0e (Night Dock) — page background
+ *   --foreground: #ededf0 (Label White) — primary text
+ *   --brand: #60a5fa (Routing Blue lit) — interactive elements only
+ *   --accent: #fbbf24 (Priority Amber lit) — single most important CTA per page
+ *   --brand-ink / --accent-ink: dark on both fills
+ *   Signal colors (#4ade80 / #f87171 / #fbbf24) for functional status only.
  *
  * Tokens are plain CSS custom properties on :root; Tailwind utilities are
  * generated from the `@theme inline` mapping below.
  */
 
 :root {
-  /* Light theme (default) */
-  --background: #ffffff;   /* page background */
-  --foreground: #17171a;   /* primary text — 16+ : 1 on --background */
-  --surface: #f7f7f8;      /* subtle raised area / hover fills */
-  --muted: #55555f;        /* secondary text — ~7 : 1 on --background */
-  --line: #e4e4e7;         /* hairline borders (decorative) */
-  --control-line: #767676; /* interactive borders — 4.5+ : 1 on background */
-  --skill-border: #767676; /* skill-tag borders — 4.5+ : 1 on surface */
-  --brand: #1e1b4b;        /* primary brand — deep indigo, ~12:1 on background */
+  /* Light theme (default) — The Waybill: warm paper, routing-blue brand,
+     priority-amber accent, signal colors for functional status only. */
+  --background: #fafaf9;   /* Packing Slip White — page background — 16.3:1 on foreground */
+  --foreground: #1c1c1e;   /* Barcode Black — primary text — 16.3:1 on background */
+  --surface: #f0efed;      /* Corrugated Cardboard — raised/hover fills, cards */
+  --muted: #63636a;        /* Pencil Gray — secondary text — 5.7:1 on background */
+  --line: #e5e5e3;         /* Manifest Rule — decorative hairlines */
+  --control-line: #71717a; /* Control Line — interactive borders — 4.6:1 on background */
+  --skill-border: var(--control-line); /* skill-tag borders — matches control-line */
+  --brand: #1e3a8a;        /* Routing Blue — interactive elements only — 9.9:1 on background */
   --brand-ink: #ffffff;    /* text on brand fills */
-  --accent: #d97706;       /* warm amber — warehouse sodium vapor, ~4.5:1 on background */
-  --accent-ink: #ffffff;   /* text on accent fills */
+  --accent: #b45309;       /* Priority Amber — single most important CTA per page — 4.8:1 on background */
+  --accent-ink: #ffffff;   /* text on accent fills — 5.0:1 on accent */
+  --signal-success: #15803d; /* success status — 4.8:1 on background */
+  --signal-error: #b91c1c;   /* error status — 6.2:1 on background */
+  --signal-warning: #b45309; /* warning status — 4.8:1 on background */
 
   /* Structure */
   --leading-body: 1.6;     /* editorial line height */
@@ -45,18 +58,21 @@
  */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
-    /* No-JS fallback: follow the OS preference. */
-    --background: #0b0b0d;
-    --foreground: #ededf0; /* ~16 : 1 on --background */
-    --surface: #141417;
-    --muted: #a3a3ab;      /* ~7 : 1 on --background */
-    --line: #26262b;
-    --control-line: #8a8a93; /* interactive borders — 5+ : 1 on background */
-    --skill-border: #8a8a93; /* skill-tag borders — 5+ : 1 on surface */
-    --brand: #818cf8;        /* light indigo — container lights at distance, ~10:1 */
-    --brand-ink: #0b0b0d;
-    --accent: #fbbf24;       /* bright amber — warning beacons, ~12:1 on background */
-    --accent-ink: #0b0b0d;
+    /* No-JS fallback: follow the OS preference. Dark dock re-lit, not an inversion. */
+    --background: #0c0c0e;   /* Night Dock — page background */
+    --foreground: #ededf0;   /* Label White — primary text — 16.7:1 on background */
+    --surface: #1a1a1d;      /* Dark Corrugated — raised/hover fills, cards */
+    --muted: #a3a3ab;        /* Dim Pencil — secondary text — 7.8:1 on background */
+    --line: #2a2a2e;         /* Manifest Rule — decorative hairlines */
+    --control-line: #8a8a93; /* Control Line — interactive borders — 5.7:1 on background */
+    --skill-border: var(--control-line); /* skill-tag borders — matches control-line */
+    --brand: #60a5fa;        /* Routing Blue lit — interactive elements only — 7.7:1 on background */
+    --brand-ink: #0c0c0e;    /* text on brand fills */
+    --accent: #fbbf24;       /* Priority Amber lit — single most important CTA per page — 11.7:1 on background */
+    --accent-ink: #0c0c0e;   /* text on accent fills */
+    --signal-success: #4ade80; /* success status — 11.2:1 on background */
+    --signal-error: #f87171;   /* error status — 7.1:1 on background */
+    --signal-warning: #fbbf24; /* warning status — 11.7:1 on background */
   }
 }
 
@@ -64,17 +80,20 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --background: #0b0b0d;
+  --background: #0c0c0e;
   --foreground: #ededf0;
-  --surface: #141417;
+  --surface: #1a1a1d;
   --muted: #a3a3ab;
-  --line: #26262b;
+  --line: #2a2a2e;
   --control-line: #8a8a93;
-  --skill-border: #8a8a93;
-  --brand: #818cf8;
-  --brand-ink: #0b0b0d;
+  --skill-border: var(--control-line);
+  --brand: #60a5fa;
+  --brand-ink: #0c0c0e;
   --accent: #fbbf24;
-  --accent-ink: #0b0b0d;
+  --accent-ink: #0c0c0e;
+  --signal-success: #4ade80;
+  --signal-error: #f87171;
+  --signal-warning: #fbbf24;
 }
 
 @theme inline {
@@ -90,6 +109,9 @@
   --color-brand-ink: var(--brand-ink);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-signal-success: var(--signal-success);
+  --color-signal-error: var(--signal-error);
+  --color-signal-warning: var(--signal-warning);
 
   /* Typography */
   --font-sans: var(--font-geist-sans);
