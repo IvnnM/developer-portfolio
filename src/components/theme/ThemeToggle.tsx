@@ -1,17 +1,13 @@
 "use client";
 
 import { useTheme } from "./ThemeProvider";
+import Icon from "@/components/ui/Icon";
+import { Moon, Sun } from "lucide-react";
 
-/**
- * Accessible theme toggle.
- *
- * The accessible name always describes the action ("Switch to dark theme"),
- * while the visible text shows the target theme. State is exposed through
- * the dynamic accessible name, so no aria-pressed is needed.
- */
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
   const nextTheme = theme === "dark" ? "light" : "dark";
+  const IconComponent = theme === "dark" ? Sun : Moon;
 
   return (
     <button
@@ -21,7 +17,10 @@ export default function ThemeToggle() {
       aria-label={`Switch to ${nextTheme} theme`}
       onClick={toggleTheme}
     >
-      <span aria-hidden="true">{theme === "dark" ? "Light" : "Dark"}</span>
+      <Icon icon={IconComponent} size={18} className="text-foreground" />
+      <span className="sr-only">
+        {theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+      </span>
     </button>
   );
 }

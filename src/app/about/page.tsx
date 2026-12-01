@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import Icon from "@/components/ui/Icon";
+import { School } from "lucide-react";
 import {
   aboutParagraphs,
   education,
@@ -43,7 +45,7 @@ export default function AboutPage() {
           <section aria-labelledby="education-heading">
             <ScrollReveal delay={100}>
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-6 bg-muted" />
+                <Icon icon={School} size={16} className="text-muted" />
                 <h2
                   id="education-heading"
                   className="break-words font-mono text-sm uppercase tracking-[0.2em] text-muted"

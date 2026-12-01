@@ -4,6 +4,8 @@ import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+import Icon from "@/components/ui/Icon";
+import { Menu, X } from "lucide-react";
 
 const navigationLinks = [
   { label: "Home", href: "/" },
@@ -116,7 +118,14 @@ export default function SiteHeader() {
             onClick={() => setIsMenuOpen((previous) => !previous)}
             onKeyDown={handleEscape}
           >
-            {isMenuOpen ? "Close" : "Menu"}
+            <Icon
+              icon={isMenuOpen ? X : Menu}
+              size={18}
+              className="text-foreground"
+            />
+            <span className="sr-only">
+              {isMenuOpen ? "Close menu" : "Open menu"}
+            </span>
           </button>
         </div>
       </div>

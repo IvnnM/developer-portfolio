@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Icon from "@/components/ui/Icon";
+import { ArrowLeft } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import ProjectVisualPlaceholder from "@/components/projects/ProjectVisualPlaceholder";
 import {
@@ -314,8 +316,9 @@ export default function InventoryProjectTrackingPage() {
             href="/projects"
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-control-line px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface"
           >
-            <span aria-hidden="true">←</span>
-            Back to projects
+            <Icon icon={ArrowLeft} size={16} className="text-foreground" />
+            <span aria-hidden="true">Back</span>
+            to projects
           </Link>
         </footer>
       </div>

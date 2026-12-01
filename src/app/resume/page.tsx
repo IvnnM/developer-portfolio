@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import Icon from "@/components/ui/Icon";
+import { Download } from "lucide-react";
 import {
   aboutParagraphs,
   education,
@@ -67,9 +69,10 @@ export default function ResumePage() {
               href={RESUME_PDF_PATH}
               download={RESUME_PDF_FILENAME}
               type="application/pdf"
-              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
+              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
             >
               Download Résumé
+              <Icon icon={Download} size={16} className="text-brand-ink" />
               <span className="sr-only"> (PDF)</span>
             </a>
           </div>

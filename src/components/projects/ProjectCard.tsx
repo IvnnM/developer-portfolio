@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Icon from "@/components/ui/Icon";
+import { ArrowRight } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 
 export default function ProjectCard({
@@ -39,11 +41,11 @@ export default function ProjectCard({
 
           <Link
             href={`/projects/${project.slug}`}
-            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90"
+            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90"
           >
-            Read the case study{" "}
+            Read the case study
             <span className="sr-only">for {project.title}</span>
-            <span aria-hidden="true">→</span>
+            <Icon icon={ArrowRight} size={16} className="text-brand-ink" />
           </Link>
         </div>
 
