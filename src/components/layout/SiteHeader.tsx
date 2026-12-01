@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import ThemeToggle from "@/components/theme/ThemeToggle";
@@ -13,6 +14,7 @@ const navigationLinks = [
 ];
 
 function MobileNavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
+  const pathname = usePathname();
   return (
     <ul className="flex flex-col gap-4 text-sm">
       {navigationLinks.map((link) => (
@@ -20,7 +22,11 @@ function MobileNavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
           <Link
             href={link.href}
             onClick={onNavigate}
-            className="text-muted underline-offset-4 hover:text-foreground hover:underline"
+            className={
+              pathname === link.href
+                ? "text-foreground underline-offset-4 hover:text-foreground hover:underline"
+                : "text-muted underline-offset-4 hover:text-foreground hover:underline"
+            }
           >
             {link.label}
           </Link>
@@ -41,6 +47,7 @@ function MobileNavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export default function SiteHeader() {
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -73,7 +80,11 @@ export default function SiteHeader() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                  className={
+                    pathname === link.href
+                      ? "text-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                      : "text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                  }
                 >
                   {link.label}
                 </Link>

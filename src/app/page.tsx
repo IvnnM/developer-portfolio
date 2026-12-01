@@ -9,7 +9,7 @@ export default function Home() {
       <div className="mx-auto w-full max-w-content">
         <div className="max-w-4xl motion-safe:animate-hero-reveal">
           <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-brand">
-            <span aria-hidden="true" className="h-px w-8 bg-brand" />
+<span aria-hidden="true" className="h-px w-8 bg-brand" />
             Full-Stack Developer
           </p>
 
@@ -17,12 +17,11 @@ export default function Home() {
             id="home-heading"
             className="break-words text-balance text-[clamp(2.5rem,7vw,4.75rem)] font-display font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
           >
-            Building thoughtful digital experiences.
+            Shipping software that eliminates manual work.
           </h1>
 
           <p className="mt-7 max-w-xl break-words text-pretty text-lg leading-relaxed text-muted sm:text-xl">
-            Developing modern web and mobile applications with an emphasis on
-            usability, performance, and maintainability.
+            I build custom applications that automate manual workflows so teams ship faster.
           </p>
 
           <div className="mt-12 sm:mt-14 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
