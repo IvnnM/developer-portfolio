@@ -32,36 +32,33 @@ describe("ProjectCard", () => {
   });
 
   it("shows a disabled demo control when the project has no demo URL", () => {
-    render(<ProjectCard project={inventoryProject} />);
+    const projectWithoutDemo = { ...inventoryProject, demoUrl: undefined };
+
+    render(<ProjectCard project={projectWithoutDemo} />);
 
     expect(
       screen.getByRole("button", {
-        name: `Live demo for ${inventoryProject.title} coming soon`,
+        name: `Live demo for ${projectWithoutDemo.title} coming soon`,
       }),
     ).toBeDisabled();
   });
 
   it("shows the demo link and keeps the case study link when a URL exists", () => {
-    const projectWithDemo = {
-      ...inventoryProject,
-      demoUrl: "https://demo.example.com",
-    };
-
-    render(<ProjectCard project={projectWithDemo} />);
+    render(<ProjectCard project={inventoryProject} />);
 
     const demo = screen.getByRole("link", {
-      name: `Live demo for ${projectWithDemo.title}`,
+      name: `Live demo for ${inventoryProject.title}`,
     });
     const caseStudy = screen.getByRole("link", {
-      name: `Read the case study for ${projectWithDemo.title}`,
+      name: `Read the case study for ${inventoryProject.title}`,
     });
 
-    expect(demo).toHaveAttribute("href", projectWithDemo.demoUrl);
+    expect(demo.getAttribute("href")).toBe(inventoryProject.demoUrl);
     expect(demo).toHaveAttribute("target", "_blank");
     expect(demo).toHaveAttribute("rel", "noreferrer noopener");
     expect(caseStudy).toHaveAttribute(
       "href",
-      `/projects/${projectWithDemo.slug}`,
+      `/projects/${inventoryProject.slug}`,
     );
   });
 });

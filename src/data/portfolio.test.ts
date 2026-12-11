@@ -72,6 +72,12 @@ describe("portfolio content invariants", () => {
     }
   });
 
+  it("publishes the approved demo URL for the featured project", () => {
+    expect(inventoryProject.demoUrl).toBe(
+      "https://mmc-project-tracking-demo.vercel.app",
+    );
+  });
+
   it("provides the complete case study for the featured project", () => {
     const caseStudy = inventoryProjectTrackingCaseStudy;
 

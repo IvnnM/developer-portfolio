@@ -174,6 +174,7 @@ export const inventoryProject: Project = {
   organization: "Metro Mobilia Corporation",
   summary:
     "A centralized web application that brings branch inventory records, stock movements, project tracking, and delivery confirmation into one shared platform.",
+  demoUrl: "https://mmc-project-tracking-demo.vercel.app",
   technologies: [
     "PHP",
     "MySQL",
