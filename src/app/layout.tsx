@@ -41,6 +41,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <noscript>
+          {/* Reveal targets stay visible when JavaScript cannot run. */}
+          <style>{`[data-reveal]{opacity:1!important}`}</style>
+        </noscript>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <SkipLink />
         <ThemeProvider>

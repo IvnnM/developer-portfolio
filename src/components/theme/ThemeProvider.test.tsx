@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ThemeProvider, { useTheme } from "./ThemeProvider";
 import ThemeToggle from "./ThemeToggle";
@@ -125,7 +125,7 @@ describe("ThemeProvider", () => {
     await waitFor(() =>
       expect(document.documentElement).toHaveAttribute("data-theme", "light"),
     );
-    system.dispatchSystemChange(true);
+    act(() => system.dispatchSystemChange(true));
 
     await waitFor(() =>
       expect(document.documentElement).toHaveAttribute("data-theme", "dark"),

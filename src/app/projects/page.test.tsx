@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { inventoryProject } from "@/data/portfolio";
 import ProjectsPage from "./page";
 
 const FEATURED_PROJECT = {
@@ -83,18 +84,30 @@ describe("Projects gallery", () => {
     expect(caseStudyLink.getAttribute("href")).not.toMatch(/^https?:/);
   });
 
-  it("does not invent additional projects, demos, or external destinations", () => {
+  it("shows the approved demo link and keeps other links internal", () => {
     render(<ProjectsPage />);
 
     expect(screen.getAllByRole("article")).toHaveLength(1);
+
+    const demoLink = screen.getByRole("link", {
+      name: `Live demo for ${FEATURED_PROJECT.title}`,
+    });
+
+    expect(demoLink.getAttribute("href")).toBe(inventoryProject.demoUrl);
+    expect(demoLink).toHaveAttribute("target", "_blank");
+    expect(demoLink).toHaveAttribute("rel", "noreferrer noopener");
+    expect(
+      screen.queryByRole("button", { name: /coming soon/i }),
+    ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: /github/i }),
     ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole("link", { name: /live demo/i }),
-    ).not.toBeInTheDocument();
 
     for (const link of screen.getAllByRole("link")) {
+      if (link === demoLink) {
+        continue;
+      }
+
       expect(link).toHaveAttribute("href", FEATURED_PROJECT.href);
     }
   });

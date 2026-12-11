@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import Icon from "@/components/ui/Icon";
+import { School } from "lucide-react";
 import {
   aboutParagraphs,
   education,
@@ -20,8 +22,8 @@ export default function AboutPage() {
     >
       <div className="mx-auto w-full max-w-content">
         <header className="max-w-4xl motion-safe:animate-hero-reveal">
-          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-brand">
-            <span aria-hidden="true" className="h-px w-8 bg-brand" />
+          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-muted">
+            <span aria-hidden="true" className="h-px w-8 bg-muted" />
             Background & Skills
           </p>
 
@@ -43,10 +45,10 @@ export default function AboutPage() {
           <section aria-labelledby="education-heading">
             <ScrollReveal delay={100}>
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-6 bg-brand" />
+                <Icon icon={School} size={16} className="text-muted" />
                 <h2
                   id="education-heading"
-                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-brand"
+                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-muted"
                 >
                   Education
                 </h2>
@@ -70,10 +72,10 @@ export default function AboutPage() {
           <section aria-labelledby="skills-heading">
             <ScrollReveal delay={200}>
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-6 bg-brand" />
+                <span aria-hidden="true" className="h-px w-6 bg-muted" />
                 <h2
                   id="skills-heading"
-                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-brand"
+                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-muted"
                 >
                   Skills
                 </h2>
@@ -100,7 +102,7 @@ export default function AboutPage() {
                       {category.skills.map((skill) => (
                         <li
                           key={skill}
-                          className="max-w-full break-words rounded-full border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
+                          className="max-w-full break-words rounded-lg border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
                         >
                           {skill}
                         </li>

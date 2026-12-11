@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { inventoryProject } from "@/data/portfolio";
 import InventoryProjectTrackingPage from "./page";
 
 const PROJECT = {
@@ -313,7 +314,7 @@ describe("Inventory & Project Tracking System case study", () => {
     ).toBeInTheDocument();
   });
 
-  it("clearly identifies every temporary visual as a placeholder", () => {
+  it("renders actual screenshots and the remaining placeholder honestly", () => {
     render(<InventoryProjectTrackingPage />);
 
     const previewSection = screen.getByRole("region", {
@@ -323,35 +324,97 @@ describe("Inventory & Project Tracking System case study", () => {
 
     expect(figures).toHaveLength(PREVIEW_TITLES.length);
     expect(
-      within(previewSection).getByText(/temporary, illustrative placeholders/i),
+      within(previewSection).getByText(/screenshots are from the public demo/i),
     ).toBeInTheDocument();
 
-    PREVIEW_TITLES.forEach((previewTitle) => {
-      const figure = within(previewSection).getByRole("figure", {
-        name: previewTitle,
-      });
+    const screenshots = [
+      {
+        title: "Inventory QR scan preview",
+        src: "/images/projects/inventory-scan.png",
+        alt: /package qr scan screen/i,
+      },
+      {
+        title: "Delivery confirmation preview",
+        src: "/images/projects/delivery-confirmation.png",
+        alt: /delivery records screen/i,
+      },
+    ] as const;
 
+    for (const screenshot of screenshots) {
+      const figure = within(previewSection).getByRole("figure", {
+        name: screenshot.title,
+      });
+      const image = within(figure).getByRole("img", { name: screenshot.alt });
+
+      expect(image).toHaveAttribute(
+        "src",
+        expect.stringContaining(screenshot.src),
+      );
+      expect(within(figure).getByText("Project screenshot")).toBeInTheDocument();
       expect(
-        within(figure).getByText("Preview placeholder"),
-      ).toBeInTheDocument();
-      expect(
-        within(figure).getByText(/not an actual application screenshot/i),
-      ).toBeInTheDocument();
-      expect(figure.querySelector("img")).toBeNull();
+        within(figure).queryByText("Preview placeholder"),
+      ).not.toBeInTheDocument();
+    }
+
+    const dashboard = within(previewSection).getByRole("figure", {
+      name: "Inventory dashboard preview",
     });
+
+    expect(
+      within(dashboard).getByText("Preview placeholder"),
+    ).toBeInTheDocument();
+    expect(
+      within(dashboard).getByText(/not an actual application screenshot/i),
+    ).toBeInTheDocument();
+    expect(dashboard.querySelector("img")).toBeNull();
   });
 
-  it("does not invent screenshots, external destinations, or performance metrics", () => {
+  it("shows the demo state approved for the project data", () => {
+    render(<InventoryProjectTrackingPage />);
+
+    if (inventoryProject.demoUrl) {
+      const link = screen.getByRole("link", {
+        name: `Live demo for ${PROJECT.title}`,
+      });
+
+      expect(link).toHaveAttribute("href", inventoryProject.demoUrl);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noreferrer noopener");
+    } else {
+      expect(
+        screen.getByRole("button", {
+          name: `Live demo for ${PROJECT.title} coming soon`,
+        }),
+      ).toBeDisabled();
+    }
+  });
+
+  it("only uses approved local preview screenshots and no performance metrics", () => {
     render(<InventoryProjectTrackingPage />);
 
     const article = screen.getByRole("article", { name: PROJECT.title });
+    const images = article.querySelectorAll("img");
 
-    expect(article.querySelector("img")).toBeNull();
-    expect(article).not.toHaveTextContent(/github|live demo|testimonial/i);
+    expect(images.length).toBeGreaterThan(0);
+
+    for (const image of images) {
+      expect(image.getAttribute("src")).toMatch(
+        /^\/images\/projects\/[^/]+\.(png|webp|jpe?g)$/,
+      );
+      expect(image.getAttribute("alt")?.trim()).toBeTruthy();
+    }
+
+    expect(article).not.toHaveTextContent(/github|testimonial/i);
     expect(article).not.toHaveTextContent(/\b\d+(?:\.\d+)?%/);
 
     for (const link of within(article).getAllByRole("link")) {
-      expect(link.getAttribute("href")).toMatch(/^\/(?!\/)/);
+      const href = link.getAttribute("href");
+
+      if (href === inventoryProject.demoUrl) {
+        continue;
+      }
+
+      expect(href).toMatch(/^\/(?!\/)/);
     }
   });
 

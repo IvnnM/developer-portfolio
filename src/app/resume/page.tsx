@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import Icon from "@/components/ui/Icon";
+import { Download } from "lucide-react";
 import {
   aboutParagraphs,
   education,
@@ -26,10 +28,10 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-center gap-3">
-      <span aria-hidden="true" className="h-px w-6 bg-brand" />
+      <span aria-hidden="true" className="h-px w-6 bg-muted" />
       <h2
         id={id}
-        className="break-words font-mono text-sm uppercase tracking-[0.2em] text-brand"
+        className="break-words font-mono text-sm uppercase tracking-[0.2em] text-muted"
       >
         {children}
       </h2>
@@ -45,8 +47,8 @@ export default function ResumePage() {
     >
       <div className="mx-auto w-full max-w-content">
         <header className="max-w-4xl motion-safe:animate-hero-reveal">
-          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-brand">
-            <span aria-hidden="true" className="h-px w-8 bg-brand" />
+          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-muted">
+            <span aria-hidden="true" className="h-px w-8 bg-muted" />
             Résumé
           </p>
 
@@ -67,9 +69,10 @@ export default function ResumePage() {
               href={RESUME_PDF_PATH}
               download={RESUME_PDF_FILENAME}
               type="application/pdf"
-              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-full bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
+              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
             >
               Download Résumé
+              <Icon icon={Download} size={16} className="text-brand-ink" />
               <span className="sr-only"> (PDF)</span>
             </a>
           </div>
@@ -110,7 +113,7 @@ export default function ResumePage() {
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute left-0 top-2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-background bg-brand"
+                      className="absolute left-0 top-2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-background bg-muted"
                     />
 
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
@@ -135,7 +138,7 @@ export default function ResumePage() {
                       {entry.achievements.map((achievement) => (
                         <li
                           key={achievement}
-                          className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-brand"
+                          className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-muted"
                         >
                           {achievement}
                         </li>
@@ -175,7 +178,7 @@ export default function ResumePage() {
                         {category.skills.map((skill) => (
                           <li
                             key={skill}
-                            className="max-w-full break-words rounded-full border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
+                            className="max-w-full break-words rounded-lg border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
                           >
                             {skill}
                           </li>

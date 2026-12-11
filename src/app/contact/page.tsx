@@ -1,6 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "@/components/ui/Icon";
+import {
+  CheckCircle2,
+  CircleAlert,
+  Copy,
+  ExternalLink,
+  Loader2,
+  Mail,
+} from "lucide-react";
 
 const EMAIL = "ivan.medrano.dev@gmail.com";
 const GITHUB_URL = "https://github.com/IvnnM";
@@ -50,9 +59,9 @@ export default function ContactPage() {
       className="flex flex-1 flex-col bg-background px-6 py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-content">
-        <header className="max-w-3xl">
-          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-brand">
-            <span aria-hidden="true" className="h-px w-8 bg-brand" />
+        <header className="max-w-3xl motion-safe:animate-hero-reveal">
+          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-muted">
+            <span aria-hidden="true" className="h-px w-8 bg-muted" />
             Get in Touch
           </p>
 
@@ -74,50 +83,62 @@ export default function ContactPage() {
           <div className="mt-12 sm:mt-14 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href={`mailto:${EMAIL}`}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-center text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90 sm:w-auto"
             >
               {EMAIL}
+              <Icon icon={Mail} size={16} className="text-brand-ink" />
             </a>
             <button
               type="button"
               onClick={handleCopyEmail}
               disabled={isCopying}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isCopying ? (
                 <>
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
                   Copying…
                 </>
               ) : (
                 "Copy Email"
               )}
+              <Icon
+                icon={isCopying ? Loader2 : Copy}
+                size={16}
+                className={`text-foreground ${isCopying ? "animate-spin" : ""}`}
+              />
             </button>
             <a
               href={GITHUB_URL}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto"
             >
               GitHub
+              <Icon icon={ExternalLink} size={16} className="text-foreground" />
             </a>
             <a
               href={LINKEDIN_URL}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-control-line px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface sm:w-auto"
             >
               LinkedIn
+              <Icon icon={ExternalLink} size={16} className="text-foreground" />
             </a>
           </div>
 
           <p
             role="status"
             aria-live="polite"
-            className={`mt-6 text-sm ${
-              copyStatus.kind === "success" ? "text-brand" : "text-muted"
+            className={`mt-6 text-sm inline-flex items-center gap-1.5 ${
+              copyStatus.kind === "success" ? "text-signal-success" : "text-muted"
             }`}
           >
+            {copyStatus.kind === "success" ? (
+              <Icon icon={CheckCircle2} size={14} className="text-signal-success" />
+            ) : copyStatus.kind === "error" ? (
+              <Icon icon={CircleAlert} size={14} className="text-signal-error" />
+            ) : null}
             {copyStatus.message}
           </p>
         </header>

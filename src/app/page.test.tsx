@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import Home from "./page";
 
-const HEADING = "Building thoughtful digital experiences.";
+const HEADING = "Shipping software that eliminates manual work.";
 
 function readSource(relativePath: string): string {
   return readFileSync(new URL(relativePath, import.meta.url), "utf8");
@@ -30,7 +30,7 @@ describe("Homepage hero", () => {
 
     expect(
       screen.getByText(
-        "Developing modern web and mobile applications with an emphasis on usability, performance, and maintainability.",
+        "I build custom applications that automate manual workflows so teams ship faster.",
       ),
     ).toBeInTheDocument();
   });

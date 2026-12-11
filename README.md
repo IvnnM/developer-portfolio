@@ -46,32 +46,34 @@ All portfolio content lives in `src/data/portfolio.ts`. Types and data are co-lo
 
 Edit the typed arrays/objects in that file to update content. Keep changes consistent with the existing types and tests. Approved portfolio content must not be silently altered.
 
+Set a project's optional `demoUrl` only when an approved public demo exists. Omit it to show the disabled `Coming Soon` control; never add a placeholder URL.
+
+Approved project screenshots live in `public/images/projects/`. Reference them from the case study's `previews` array with root-relative `image.src` paths plus descriptive `alt`, `width`, and `height` values. Previews without an image keep the illustrative placeholder and its explicit label.
+
 ## Testing and build commands
 
 ```bash
 npm run lint          # ESLint
-npx vitest run        # Unit/component tests
+npm run typecheck     # TypeScript strict check
+npm test              # Unit/component tests
+npm run test:coverage # Coverage report and thresholds
 npm run build         # Production build + static export to out/
 ```
 
-For watch mode: `npx vitest`.
+For watch mode: `npm run test:watch`.
 
 ## Static export overview
 
-`next.config.ts` sets `output: "export"`. `npm run build` emits a fully static site to `out/`. The site is designed for static hosting with clean URLs and `.html` fallback handling (see `docs/deployment.md`).
+`next.config.ts` sets `output: "export"`. `npm run build` emits a fully static site to `out/`. The site is designed for static hosting with clean URLs; verify the chosen host resolves extensionless routes or configure the required fallback (see `specs.md`).
 
 ## Documentation
 
-- `docs/deployment.md` — static-export deployment process
-- `docs/testing.md` — testing strategy and checklists
-- `docs/qa/iteration-3-report.md` — Iteration 3 QA evidence
-- `docs/qa/iteration-4-report.md` — Iteration 4 QA evidence
-- `docs/traceability.md` — task/requirement traceability
+- `specs.md` — product and technical specification, testing matrix, quality gates, and acceptance criteria
 
 ## Current status
 
-Iteration 3 received **conditional owner acceptance on 28 October 2026**. It is **not production-released**. Open findings F-02 (production mobile Lighthouse ≥ 90 and compression/caching verification) and F-03 (static-host RSC prefetch and clean URL behavior) remain unresolved. See `docs/traceability.md`.
-
-Iteration 4 (Contact and Résumé routes) is documented in `docs/qa/iteration-4-report.md` and `docs/traceability.md`; owner acceptance is **pending**. Production release is **NOT approved**.
+All routes are implemented. Release readiness requires the quality gates in
+`specs.md` to pass on the release commit: lint, typecheck, tests, coverage, build,
+and the manual accessibility and Lighthouse checks.
 
 No private contact information is published in this repository.

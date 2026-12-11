@@ -1,5 +1,8 @@
 import Link from "next/link";
+import Icon from "@/components/ui/Icon";
+import { ArrowRight } from "lucide-react";
 import type { Project } from "@/data/portfolio";
+import ProjectDemoLink from "./ProjectDemoLink";
 
 export default function ProjectCard({
   project,
@@ -16,10 +19,10 @@ export default function ProjectCard({
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.55fr)] lg:gap-12">
         <div className="flex min-w-0 flex-col items-start">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
               Featured Project
             </p>
-            <span aria-hidden="true" className="h-px w-8 bg-brand" />
+            <span aria-hidden="true" className="h-px w-8 bg-muted" />
           </div>
 
           <h2
@@ -37,14 +40,25 @@ export default function ProjectCard({
             {project.summary}
           </p>
 
-          <Link
-            href={`/projects/${project.slug}`}
-            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90"
-          >
-            Read the case study{" "}
-            <span className="sr-only">for {project.title}</span>
-            <span aria-hidden="true">→</span>
-          </Link>
+          <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <ProjectDemoLink title={project.title} href={project.demoUrl} />
+            <Link
+              href={`/projects/${project.slug}`}
+              className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-medium transition-colors ${
+                project.demoUrl
+                  ? "border border-control-line text-foreground hover:bg-surface"
+                  : "bg-brand text-brand-ink hover:bg-brand/90"
+              }`}
+            >
+              Read the case study{" "}
+              <span className="sr-only">for {project.title}</span>
+              <Icon
+                icon={ArrowRight}
+                size={16}
+                className={project.demoUrl ? "text-foreground" : "text-brand-ink"}
+              />
+            </Link>
+          </div>
         </div>
 
         <div className="min-w-0 border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
