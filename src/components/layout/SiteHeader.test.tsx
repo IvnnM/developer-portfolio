@@ -122,11 +122,14 @@ describe("SiteHeader", () => {
       name: /mobile navigation/i,
     });
 
-    await user.click(
-      within(mobileNavigation).getByRole("link", {
-        name: "About",
-      })
-    );
+    const aboutLink = within(mobileNavigation).getByRole("link", {
+      name: "About",
+    });
+    // jsdom cannot navigate; prevent the default so the test only asserts
+    // the component's close-on-navigate behavior.
+    aboutLink.addEventListener("click", (event) => event.preventDefault());
+
+    await user.click(aboutLink);
 
     expect(
       screen.queryByRole("navigation", {

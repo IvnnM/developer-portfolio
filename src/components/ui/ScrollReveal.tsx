@@ -20,17 +20,29 @@ export default function ScrollReveal({
   once = true,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof IntersectionObserver === "undefined",
+  );
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
 
+    // Older browsers and test environments may lack the API. The initial
+    // state already shows the content in that case.
+    if (typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setTimeout(() => {
+            timer = setTimeout(() => {
               setIsVisible(true);
             }, delay);
             if (once) {
@@ -41,12 +53,15 @@ export default function ScrollReveal({
           }
         });
       },
-      { threshold, rootMargin }
+      { threshold, rootMargin },
     );
 
     observer.observe(element);
 
     return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
       observer.disconnect();
     };
   }, [delay, threshold, rootMargin, once]);
@@ -54,6 +69,8 @@ export default function ScrollReveal({
   return (
     <div
       ref={ref}
+      data-reveal=""
+      suppressHydrationWarning
       className={`${className} motion-safe:animate-section-reveal ${isVisible ? "opacity-100" : "opacity-0"}`}
     >
       {children}

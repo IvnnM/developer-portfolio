@@ -317,8 +317,7 @@ export default function InventoryProjectTrackingPage() {
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-control-line px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface"
           >
             <Icon icon={ArrowLeft} size={16} className="text-foreground" />
-            <span aria-hidden="true">Back</span>
-            to projects
+            Back to projects
           </Link>
         </footer>
       </div>

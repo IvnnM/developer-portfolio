@@ -50,11 +50,13 @@ Edit the typed arrays/objects in that file to update content. Keep changes consi
 
 ```bash
 npm run lint          # ESLint
-npx vitest run        # Unit/component tests
+npm run typecheck     # TypeScript strict check
+npm test              # Unit/component tests
+npm run test:coverage # Coverage report and thresholds
 npm run build         # Production build + static export to out/
 ```
 
-For watch mode: `npx vitest`.
+For watch mode: `npm run test:watch`.
 
 ## Static export overview
 
@@ -62,16 +64,12 @@ For watch mode: `npx vitest`.
 
 ## Documentation
 
-- `docs/deployment.md` — static-export deployment process
-- `docs/testing.md` — testing strategy and checklists
-- `docs/qa/iteration-3-report.md` — Iteration 3 QA evidence
-- `docs/qa/iteration-4-report.md` — Iteration 4 QA evidence
-- `docs/traceability.md` — task/requirement traceability
+- `specs.md` — product and technical specification, testing matrix, quality gates, and acceptance criteria
 
 ## Current status
 
-Iteration 3 received **conditional owner acceptance on 28 October 2026**. It is **not production-released**. Open findings F-02 (production mobile Lighthouse ≥ 90 and compression/caching verification) and F-03 (static-host RSC prefetch and clean URL behavior) remain unresolved. See `docs/traceability.md`.
-
-Iteration 4 (Contact and Résumé routes) is documented in `docs/qa/iteration-4-report.md` and `docs/traceability.md`; owner acceptance is **pending**. Production release is **NOT approved**.
+All routes are implemented. Release readiness requires the quality gates in
+`specs.md` to pass on the release commit: lint, typecheck, tests, coverage, build,
+and the manual accessibility and Lighthouse checks.
 
 No private contact information is published in this repository.

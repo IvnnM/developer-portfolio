@@ -43,7 +43,7 @@ export default function ProjectCard({
             href={`/projects/${project.slug}`}
             className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90"
           >
-            Read the case study
+            Read the case study{" "}
             <span className="sr-only">for {project.title}</span>
             <Icon icon={ArrowRight} size={16} className="text-brand-ink" />
           </Link>
