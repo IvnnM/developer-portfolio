@@ -83,15 +83,20 @@ describe("Projects gallery", () => {
     expect(caseStudyLink.getAttribute("href")).not.toMatch(/^https?:/);
   });
 
-  it("does not invent additional projects, demos, or external destinations", () => {
+  it("shows Coming Soon while no approved demo URL exists and keeps links internal", () => {
     render(<ProjectsPage />);
 
     expect(screen.getAllByRole("article")).toHaveLength(1);
     expect(
-      screen.queryByRole("link", { name: /github/i }),
-    ).not.toBeInTheDocument();
+      screen.getByRole("button", {
+        name: `Live demo for ${FEATURED_PROJECT.title} coming soon`,
+      }),
+    ).toBeDisabled();
     expect(
       screen.queryByRole("link", { name: /live demo/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: /github/i }),
     ).not.toBeInTheDocument();
 
     for (const link of screen.getAllByRole("link")) {

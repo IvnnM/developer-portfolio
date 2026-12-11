@@ -2,6 +2,7 @@ import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import { ArrowRight } from "lucide-react";
 import type { Project } from "@/data/portfolio";
+import ProjectDemoLink from "./ProjectDemoLink";
 
 export default function ProjectCard({
   project,
@@ -39,14 +40,25 @@ export default function ProjectCard({
             {project.summary}
           </p>
 
-          <Link
-            href={`/projects/${project.slug}`}
-            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-medium text-brand-ink transition-colors hover:bg-brand/90"
-          >
-            Read the case study{" "}
-            <span className="sr-only">for {project.title}</span>
-            <Icon icon={ArrowRight} size={16} className="text-brand-ink" />
-          </Link>
+          <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <ProjectDemoLink title={project.title} href={project.demoUrl} />
+            <Link
+              href={`/projects/${project.slug}`}
+              className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-medium transition-colors ${
+                project.demoUrl
+                  ? "border border-control-line text-foreground hover:bg-surface"
+                  : "bg-brand text-brand-ink hover:bg-brand/90"
+              }`}
+            >
+              Read the case study{" "}
+              <span className="sr-only">for {project.title}</span>
+              <Icon
+                icon={ArrowRight}
+                size={16}
+                className={project.demoUrl ? "text-foreground" : "text-brand-ink"}
+              />
+            </Link>
+          </div>
         </div>
 
         <div className="min-w-0 border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">

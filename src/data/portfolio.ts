@@ -24,6 +24,7 @@ export type Project = {
   organization: string;
   summary: string;
   technologies: readonly string[];
+  demoUrl?: string;
 };
 
 export type CaseStudyItem = {

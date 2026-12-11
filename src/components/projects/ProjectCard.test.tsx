@@ -31,17 +31,37 @@ describe("ProjectCard", () => {
     ).toEqual(inventoryProject.technologies);
   });
 
-  it("links to the internal case study with a descriptive name", () => {
+  it("shows a disabled demo control when the project has no demo URL", () => {
     render(<ProjectCard project={inventoryProject} />);
 
-    const link = screen.getByRole("link", {
-      name: `Read the case study for ${inventoryProject.title}`,
+    expect(
+      screen.getByRole("button", {
+        name: `Live demo for ${inventoryProject.title} coming soon`,
+      }),
+    ).toBeDisabled();
+  });
+
+  it("shows the demo link and keeps the case study link when a URL exists", () => {
+    const projectWithDemo = {
+      ...inventoryProject,
+      demoUrl: "https://demo.example.com",
+    };
+
+    render(<ProjectCard project={projectWithDemo} />);
+
+    const demo = screen.getByRole("link", {
+      name: `Live demo for ${projectWithDemo.title}`,
+    });
+    const caseStudy = screen.getByRole("link", {
+      name: `Read the case study for ${projectWithDemo.title}`,
     });
 
-    expect(link).toHaveAttribute(
+    expect(demo).toHaveAttribute("href", projectWithDemo.demoUrl);
+    expect(demo).toHaveAttribute("target", "_blank");
+    expect(demo).toHaveAttribute("rel", "noreferrer noopener");
+    expect(caseStudy).toHaveAttribute(
       "href",
-      `/projects/${inventoryProject.slug}`,
+      `/projects/${projectWithDemo.slug}`,
     );
-    expect(link.getAttribute("href")).not.toMatch(/^https?:/);
   });
 });

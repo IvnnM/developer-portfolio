@@ -64,6 +64,14 @@ describe("portfolio content invariants", () => {
     expect(inventoryProject.technologies.length).toBeGreaterThan(0);
   });
 
+  it("only allows HTTPS demo URLs when present", () => {
+    for (const project of projects) {
+      if (project.demoUrl) {
+        expect(project.demoUrl).toMatch(/^https:\/\//);
+      }
+    }
+  });
+
   it("provides the complete case study for the featured project", () => {
     const caseStudy = inventoryProjectTrackingCaseStudy;
 
