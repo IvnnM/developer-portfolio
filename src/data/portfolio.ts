@@ -32,8 +32,16 @@ export type CaseStudyItem = {
   description: string;
 };
 
+export type ProjectPreviewImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type ProjectPreview = CaseStudyItem & {
   id: "dashboard" | "inventory-scan" | "delivery-confirmation";
+  image?: ProjectPreviewImage;
 };
 
 export type InventoryCaseStudy = {
@@ -312,13 +320,25 @@ export const inventoryProjectTrackingCaseStudy: InventoryCaseStudy = {
       id: "inventory-scan",
       title: "Inventory QR scan preview",
       description:
-        "A placeholder for a sanitized view of item retrieval and stock transaction entry through QR scanning.",
+        "Package retrieval and stock transaction entry through QR scanning.",
+      image: {
+        src: "/images/projects/inventory-scan.png",
+        alt: "PhilGEPS Tracker package QR scan screen showing a camera scanner and a stock transaction form.",
+        width: 1920,
+        height: 1366,
+      },
     },
     {
       id: "delivery-confirmation",
       title: "Delivery confirmation preview",
       description:
-        "A placeholder for a sanitized view of recipient photo uploads and the resulting delivery status update.",
+        "Delivery records and the generated QR link used for recipient delivery confirmation.",
+      image: {
+        src: "/images/projects/delivery-confirmation.png",
+        alt: "PhilGEPS Tracker delivery records screen showing a delivery confirmation QR code.",
+        width: 1920,
+        height: 1282,
+      },
     },
   ],
 };

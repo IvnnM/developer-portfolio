@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   aboutParagraphs,
@@ -96,5 +98,23 @@ describe("portfolio content invariants", () => {
       "inventory-scan",
       "delivery-confirmation",
     ]);
+
+    const previewsWithImages = caseStudy.previews.filter(
+      (preview) => preview.image,
+    );
+
+    expect(previewsWithImages.length).toBeGreaterThan(0);
+
+    for (const preview of previewsWithImages) {
+      expect(preview.image?.src).toMatch(
+        /^\/images\/projects\/[^/]+\.(png|webp|jpe?g)$/,
+      );
+      expect(preview.image?.alt.trim().length).toBeGreaterThan(0);
+      expect(preview.image?.width).toBeGreaterThan(0);
+      expect(preview.image?.height).toBeGreaterThan(0);
+      expect(
+        existsSync(join(process.cwd(), "public", preview.image?.src ?? "")),
+      ).toBe(true);
+    }
   });
 });

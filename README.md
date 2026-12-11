@@ -48,6 +48,8 @@ Edit the typed arrays/objects in that file to update content. Keep changes consi
 
 Set a project's optional `demoUrl` only when an approved public demo exists. Omit it to show the disabled `Coming Soon` control; never add a placeholder URL.
 
+Approved project screenshots live in `public/images/projects/`. Reference them from the case study's `previews` array with root-relative `image.src` paths plus descriptive `alt`, `width`, and `height` values. Previews without an image keep the illustrative placeholder and its explicit label.
+
 ## Testing and build commands
 
 ```bash

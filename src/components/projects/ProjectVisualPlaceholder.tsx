@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { ProjectPreview } from "@/data/portfolio";
+import type { ProjectPreview, ProjectPreviewImage } from "@/data/portfolio";
 
 const chartBars = [
   "h-2/5",
@@ -10,20 +10,6 @@ const chartBars = [
   "h-4/5",
   "h-2/3",
 ] as const;
-
-const qrPattern = [
-  "1110111",
-  "1000101",
-  "1011101",
-  "0001000",
-  "1110111",
-  "1000101",
-  "1110111",
-] as const;
-
-const qrCells = qrPattern.flatMap((row) =>
-  row.split("").map((cell) => cell === "1"),
-);
 
 function BrowserFrame({ children }: { children: ReactNode }) {
   return (
@@ -41,6 +27,23 @@ function BrowserFrame({ children }: { children: ReactNode }) {
       <div aria-hidden="true" className="mt-3 h-[calc(100%-2.25rem)]">
         {children}
       </div>
+    </div>
+  );
+}
+
+function ScreenshotFrame({ image }: { image: ProjectPreviewImage }) {
+  return (
+    <div className="border-b border-line bg-surface">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        decoding="async"
+        className="h-auto w-full"
+      />
     </div>
   );
 }
@@ -95,74 +98,10 @@ function DashboardMock() {
   );
 }
 
-function ScanMock() {
-  return (
-    <div className="grid h-full grid-cols-[0.9fr_1.1fr] gap-2 sm:gap-3">
-      <div className="flex items-center justify-center rounded-md border border-line bg-background p-3">
-        <div className="relative grid w-full max-w-28 grid-cols-7 gap-1 p-1">
-          {qrCells.map((isFilled, index) => (
-            <span
-              key={index}
-              className={`aspect-square rounded-[1px] ${
-                isFilled ? "bg-foreground/70" : "bg-transparent"
-              }`}
-            />
-          ))}
-          <span className="absolute inset-x-0 top-1/2 h-px bg-accent" />
-          <span className="absolute -left-1 -top-1 h-3 w-3 border-l-2 border-t-2 border-accent/60" />
-          <span className="absolute -right-1 -top-1 h-3 w-3 border-r-2 border-t-2 border-accent/60" />
-          <span className="absolute -bottom-1 -left-1 h-3 w-3 border-b-2 border-l-2 border-accent/60" />
-          <span className="absolute -bottom-1 -right-1 h-3 w-3 border-b-2 border-r-2 border-accent/60" />
-        </div>
-      </div>
-
-      <div className="flex min-w-0 flex-col rounded-md border border-line bg-background p-3">
-        <div className="h-2 w-2/3 rounded-full bg-foreground/20" />
-        <div className="mt-3 space-y-2">
-          {["w-3/4", "w-1/2", "w-2/3"].map((width) => (
-            <div key={width} className="flex items-center gap-2">
-              <div className="h-1 w-5 rounded-full bg-foreground/10" />
-              <div className={`h-1.5 ${width} rounded-full bg-foreground/15`} />
-            </div>
-          ))}
-        </div>
-        <div className="mt-auto h-6 rounded bg-accent/70" />
-      </div>
-    </div>
-  );
-}
-
-function ConfirmationMock() {
-  return (
-    <div className="mx-auto flex h-full max-w-56 flex-col rounded-lg border border-line bg-background p-3">
-      <div className="flex items-center justify-between gap-3">
-        <div className="h-1.5 w-1/2 rounded-full bg-foreground/20" />
-        <span className="h-2 w-2 rounded-full bg-accent/70" />
-      </div>
-
-      <div className="mt-3 flex flex-1 flex-col items-center justify-center rounded-md border border-dashed border-control-line bg-surface px-3 py-4">
-        <div className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-background">
-          <span className="h-2.5 w-2.5 rounded-full bg-accent/60" />
-        </div>
-        <div className="mt-2 h-1.5 w-20 rounded-full bg-foreground/15" />
-        <div className="mt-1.5 h-1 w-14 rounded-full bg-foreground/10" />
-      </div>
-
-      <div className="mt-3 space-y-1.5">
-        <div className="h-1.5 w-full rounded-full bg-foreground/10" />
-        <div className="h-1.5 w-3/4 rounded-full bg-foreground/10" />
-      </div>
-      <div className="mt-3 h-6 rounded bg-accent/70" />
-    </div>
-  );
-}
-
-function PreviewCanvas({ variant }: { variant: ProjectPreview["id"] }) {
+function PlaceholderFrame() {
   return (
     <BrowserFrame>
-      {variant === "dashboard" ? <DashboardMock /> : null}
-      {variant === "inventory-scan" ? <ScanMock /> : null}
-      {variant === "delivery-confirmation" ? <ConfirmationMock /> : null}
+      <DashboardMock />
     </BrowserFrame>
   );
 }
@@ -179,11 +118,15 @@ export default function ProjectVisualPlaceholder({
       aria-labelledby={titleId}
       className="flex min-w-0 flex-col overflow-hidden border border-line bg-background"
     >
-      <PreviewCanvas variant={preview.id} />
+      {preview.image ? (
+        <ScreenshotFrame image={preview.image} />
+      ) : (
+        <PlaceholderFrame />
+      )}
 
       <figcaption className="flex flex-1 flex-col p-5">
         <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-accent">
-          Preview placeholder
+          {preview.image ? "Project screenshot" : "Preview placeholder"}
         </p>
         <p
           id={titleId}
@@ -195,8 +138,9 @@ export default function ProjectVisualPlaceholder({
           {preview.description}
         </p>
         <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-muted">
-          Illustrative layout only — not an actual application screenshot.
-          Sanitized screenshots will replace this preview.
+          {preview.image
+            ? "Captured from the public demo."
+            : "Illustrative layout only — not an actual application screenshot. Sanitized screenshots will replace this preview."}
         </p>
       </figcaption>
     </figure>

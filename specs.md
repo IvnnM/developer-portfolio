@@ -73,7 +73,8 @@ Every page must:
 - `ExperienceEntry`: role, company, period, achievements.
 - `Project`: slug, title, organization, summary, technologies, optional `demoUrl`.
 - `CaseStudyItem`: title and description.
-- `ProjectPreview`: case-study item with a stable preview id.
+- `ProjectPreview`: case-study item with a stable preview id and optional local
+  screenshot metadata.
 - `InventoryCaseStudy`: role, problem, solution, features, outcomes, previews.
 
 Invariants enforced by tests:
@@ -83,6 +84,9 @@ Invariants enforced by tests:
 - Experience entries are ordered newest first and contain achievements.
 - Case-study preview ids are unique and cover dashboard, inventory scan, and
   delivery confirmation.
+- Preview images use local paths under `/images/projects/`, have non-empty
+  descriptive alt text, positive intrinsic dimensions, and point to files that
+  exist in `public/`.
 - The featured project is the inventory and project tracking system.
 - A `demoUrl`, when present, is an HTTPS URL. A missing URL is never replaced
   with a placeholder destination.
@@ -99,6 +103,16 @@ in the case-study header after the technology list.
   is shown. It is not focusable or clickable, and no case-study action changes.
 - No demo URL is invented, and no other external destination is added.
 
+### Project previews
+
+- Approved screenshots live in `public/images/projects/` and are referenced with
+  root-relative paths such as `/images/projects/inventory-scan.png`.
+- A `ProjectPreview` may include an `image` object with `src`, descriptive
+  `alt`, and intrinsic `width` and `height`.
+- Previews with an image render the screenshot with a `Project screenshot` label.
+  Previews without an image keep the illustrative mock and an explicit
+  `Preview placeholder` label.
+
 ## 7. Architecture
 
 ```text
@@ -112,7 +126,7 @@ src/
     resume/                Web résumé and PDF download
   components/
     layout/                Header, footer, skip link
-    projects/              Project card, demo link, and visual placeholders
+    projects/              Project card, demo link, screenshots, and visual placeholders
     theme/                 Theme provider and toggle
     ui/                    Icon and scroll-reveal primitives
   data/portfolio.ts        Approved portfolio content and types
@@ -158,7 +172,8 @@ unavailable.
 - Decorative icons are `aria-hidden`; labeled icons expose an accessible name.
 - Status messages use `role="status"` and `aria-live="polite"`.
 - External links use `rel="noreferrer noopener"`.
-- Temporary visuals are explicitly labeled as placeholders, not screenshots.
+- Approved screenshots have descriptive alt text and match the public demo;
+  temporary visuals are explicitly labeled as placeholders, not screenshots.
 
 ## 9. Testing specification
 
@@ -183,7 +198,7 @@ unavailable.
 | `src/app/about/page.test.tsx` | Introduction, education, five skill categories, no ratings, heading structure |
 | `src/app/experience/page.test.tsx` | Timeline order, role/company/period/achievement rendering |
 | `src/app/projects/page.test.tsx` | One real project, technologies, demo state, internal case-study link, accessible structure |
-| `src/app/projects/inventory-project-tracking/page.test.tsx` | Every approved case-study section, placeholders, demo state, internal links, no invented claims |
+| `src/app/projects/inventory-project-tracking/page.test.tsx` | Every approved case-study section, approved screenshots, remaining placeholder, demo state, internal links, no invented claims |
 | `src/app/contact/page.test.tsx` | Public contact destinations, safe external links, clipboard success/error/unavailable states |
 | `src/app/resume/page.test.tsx` | Summary, experience, skills, education, PDF download, PDF file integrity, no phone number |
 | `src/components/layout/*.test.tsx` | Header navigation, mobile menu behavior, skip link, footer social links |
@@ -192,7 +207,7 @@ unavailable.
 | `src/components/ui/ScrollReveal.test.tsx` | Observe/reveal/exit behavior, cleanup, missing-API fallback |
 | `src/components/projects/ProjectCard.test.tsx` | Accessible article name, content, demo CTA hierarchy, descriptive internal link |
 | `src/components/projects/ProjectDemoLink.test.tsx` | Safe external link and disabled Coming Soon states |
-| `src/components/projects/ProjectVisualPlaceholder.test.tsx` | Honest placeholder labeling for all three previews |
+| `src/components/projects/ProjectVisualPlaceholder.test.tsx` | Approved screenshot rendering and honest placeholder labeling |
 | `src/data/portfolio.test.ts` | Content-model invariants and unique identifiers |
 | `src/lib/theme.test.ts` | Theme resolution, storage guards, document application, init script |
 | `src/test/theme-consistency.test.ts` | No hardcoded structural colors; control-border contrast tokens |
@@ -251,7 +266,8 @@ Manual checks before deployment:
 - Hosting must serve clean URLs; configure rewrites or `.html` fallback if the
   host does not resolve extensionless paths automatically.
 - Assets in `public/` are copied as-is. The résumé PDF is
-  `public/Ivan_Medrano_CV_Public.pdf`.
+  `public/Ivan_Medrano_CV_Public.pdf`; approved project screenshots live in
+  `public/images/projects/`.
 - No environment variables are required.
 
 ## 12. Acceptance criteria
