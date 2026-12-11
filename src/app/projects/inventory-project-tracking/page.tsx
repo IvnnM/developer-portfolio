@@ -4,6 +4,7 @@ import Icon from "@/components/ui/Icon";
 import { ArrowLeft } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import ProjectVisualPlaceholder from "@/components/projects/ProjectVisualPlaceholder";
+import ProjectDemoLink from "@/components/projects/ProjectDemoLink";
 import {
   inventoryProject,
   inventoryProjectTrackingCaseStudy,
@@ -83,6 +84,13 @@ export default function InventoryProjectTrackingPage() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-8">
+            <ProjectDemoLink
+              title={inventoryProject.title}
+              href={inventoryProject.demoUrl}
+            />
+          </div>
         </header>
 
         <section

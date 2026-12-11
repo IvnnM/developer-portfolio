@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { inventoryProject } from "@/data/portfolio";
 import InventoryProjectTrackingPage from "./page";
 
 const PROJECT = {
@@ -341,17 +342,43 @@ describe("Inventory & Project Tracking System case study", () => {
     });
   });
 
+  it("shows the demo state approved for the project data", () => {
+    render(<InventoryProjectTrackingPage />);
+
+    if (inventoryProject.demoUrl) {
+      const link = screen.getByRole("link", {
+        name: `Live demo for ${PROJECT.title}`,
+      });
+
+      expect(link).toHaveAttribute("href", inventoryProject.demoUrl);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noreferrer noopener");
+    } else {
+      expect(
+        screen.getByRole("button", {
+          name: `Live demo for ${PROJECT.title} coming soon`,
+        }),
+      ).toBeDisabled();
+    }
+  });
+
   it("does not invent screenshots, external destinations, or performance metrics", () => {
     render(<InventoryProjectTrackingPage />);
 
     const article = screen.getByRole("article", { name: PROJECT.title });
 
     expect(article.querySelector("img")).toBeNull();
-    expect(article).not.toHaveTextContent(/github|live demo|testimonial/i);
+    expect(article).not.toHaveTextContent(/github|testimonial/i);
     expect(article).not.toHaveTextContent(/\b\d+(?:\.\d+)?%/);
 
     for (const link of within(article).getAllByRole("link")) {
-      expect(link.getAttribute("href")).toMatch(/^\/(?!\/)/);
+      const href = link.getAttribute("href");
+
+      if (href === inventoryProject.demoUrl) {
+        continue;
+      }
+
+      expect(href).toMatch(/^\/(?!\/)/);
     }
   });
 

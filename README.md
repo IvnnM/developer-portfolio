@@ -46,6 +46,8 @@ All portfolio content lives in `src/data/portfolio.ts`. Types and data are co-lo
 
 Edit the typed arrays/objects in that file to update content. Keep changes consistent with the existing types and tests. Approved portfolio content must not be silently altered.
 
+Set a project's optional `demoUrl` only when an approved public demo exists. Omit it to show the disabled `Coming Soon` control; never add a placeholder URL.
+
 ## Testing and build commands
 
 ```bash
@@ -60,7 +62,7 @@ For watch mode: `npm run test:watch`.
 
 ## Static export overview
 
-`next.config.ts` sets `output: "export"`. `npm run build` emits a fully static site to `out/`. The site is designed for static hosting with clean URLs and `.html` fallback handling (see `docs/deployment.md`).
+`next.config.ts` sets `output: "export"`. `npm run build` emits a fully static site to `out/`. The site is designed for static hosting with clean URLs; verify the chosen host resolves extensionless routes or configure the required fallback (see `specs.md`).
 
 ## Documentation
 

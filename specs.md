@@ -50,8 +50,8 @@ duplicating copy in tests or components.
 | `/` | Server | Exactly one H1, role label, value proposition, links to `/projects` and `/contact` |
 | `/about` | Server | Introduction, education, five skill categories, accessible heading order |
 | `/experience` | Server | Newest-first experience timeline with roles, companies, periods, achievements |
-| `/projects` | Server | Data-driven project cards; one featured project; internal case-study link |
-| `/projects/inventory-project-tracking` | Server | Full case study: preview, role, problem, solution, features, outcomes, breadcrumb |
+| `/projects` | Server | Data-driven project cards; one featured project; live demo control; internal case-study link |
+| `/projects/inventory-project-tracking` | Server | Full case study: preview, role, problem, solution, features, outcomes, breadcrumb, demo control |
 | `/contact` | Client | Public email, GitHub, LinkedIn, copy-to-clipboard with status feedback |
 | `/resume` | Server | Name/title, summary, experience, skills, education, public PDF download |
 
@@ -71,7 +71,7 @@ Every page must:
 - `Education`: degree, major, institution, period.
 - `SkillCategory`: stable `id`, title, and non-empty skills list.
 - `ExperienceEntry`: role, company, period, achievements.
-- `Project`: slug, title, organization, summary, technologies.
+- `Project`: slug, title, organization, summary, technologies, optional `demoUrl`.
 - `CaseStudyItem`: title and description.
 - `ProjectPreview`: case-study item with a stable preview id.
 - `InventoryCaseStudy`: role, problem, solution, features, outcomes, previews.
@@ -84,6 +84,20 @@ Invariants enforced by tests:
 - Case-study preview ids are unique and cover dashboard, inventory scan, and
   delivery confirmation.
 - The featured project is the inventory and project tracking system.
+- A `demoUrl`, when present, is an HTTPS URL. A missing URL is never replaced
+  with a placeholder destination.
+
+### Project demo links
+
+The shared `ProjectDemoLink` control appears in the project card action row and
+in the case-study header after the technology list.
+
+- With an approved `demoUrl`: a primary `Live Demo` link opens in a new tab with
+  `rel="noreferrer noopener"` and an accessible name containing the project
+  title. The card's case-study link becomes the secondary outline action.
+- Without a `demoUrl`: a disabled `Live Demo` control with a `Coming Soon` badge
+  is shown. It is not focusable or clickable, and no case-study action changes.
+- No demo URL is invented, and no other external destination is added.
 
 ## 7. Architecture
 
@@ -98,7 +112,7 @@ src/
     resume/                Web résumé and PDF download
   components/
     layout/                Header, footer, skip link
-    projects/              Project card and visual placeholders
+    projects/              Project card, demo link, and visual placeholders
     theme/                 Theme provider and toggle
     ui/                    Icon and scroll-reveal primitives
   data/portfolio.ts        Approved portfolio content and types
@@ -168,15 +182,16 @@ unavailable.
 | `src/app/page.test.tsx` | Hero copy, primary/secondary CTA, landmark naming, server rendering, motion and wrapping guards |
 | `src/app/about/page.test.tsx` | Introduction, education, five skill categories, no ratings, heading structure |
 | `src/app/experience/page.test.tsx` | Timeline order, role/company/period/achievement rendering |
-| `src/app/projects/page.test.tsx` | One real project, technologies, internal case-study link, accessible structure |
-| `src/app/projects/inventory-project-tracking/page.test.tsx` | Every approved case-study section, placeholders, internal links, no invented claims |
+| `src/app/projects/page.test.tsx` | One real project, technologies, demo state, internal case-study link, accessible structure |
+| `src/app/projects/inventory-project-tracking/page.test.tsx` | Every approved case-study section, placeholders, demo state, internal links, no invented claims |
 | `src/app/contact/page.test.tsx` | Public contact destinations, safe external links, clipboard success/error/unavailable states |
 | `src/app/resume/page.test.tsx` | Summary, experience, skills, education, PDF download, PDF file integrity, no phone number |
 | `src/components/layout/*.test.tsx` | Header navigation, mobile menu behavior, skip link, footer social links |
 | `src/components/theme/ThemeProvider.test.tsx` | Saved/system theme resolution, persistence, storage failures, control labels, menu coexistence |
 | `src/components/ui/Icon.test.tsx` | Default size, custom size/class, decorative vs labeled icons |
 | `src/components/ui/ScrollReveal.test.tsx` | Observe/reveal/exit behavior, cleanup, missing-API fallback |
-| `src/components/projects/ProjectCard.test.tsx` | Accessible article name, content, descriptive internal link |
+| `src/components/projects/ProjectCard.test.tsx` | Accessible article name, content, demo CTA hierarchy, descriptive internal link |
+| `src/components/projects/ProjectDemoLink.test.tsx` | Safe external link and disabled Coming Soon states |
 | `src/components/projects/ProjectVisualPlaceholder.test.tsx` | Honest placeholder labeling for all three previews |
 | `src/data/portfolio.test.ts` | Content-model invariants and unique identifiers |
 | `src/lib/theme.test.ts` | Theme resolution, storage guards, document application, init script |
@@ -218,8 +233,8 @@ A change is release-ready only when all of these pass on the same commit:
 
 Manual checks before deployment:
 
-- Keyboard-only navigation through header, mobile menu, skip link, and contact
-  controls.
+- Keyboard-only navigation through header, mobile menu, skip link, contact
+  controls, and project demo controls.
 - Screen-reader spot check of each route at desktop and mobile widths.
 - Light and dark themes with system preference both ways, plus a persisted
   manual choice.
@@ -248,6 +263,8 @@ The project is accepted when:
 - No console errors occur during tests or production build.
 - Theme choice, system preference, and fallback behavior work as specified.
 - Mobile navigation, skip link, and contact controls are keyboard operable.
+- Project demo controls show an approved external link or a disabled Coming Soon
+  state, with no invented destination.
 - No private information or invented project claims are published.
 - The static export serves correctly with the résumé PDF available.
 
