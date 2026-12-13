@@ -314,7 +314,7 @@ describe("Inventory & Project Tracking System case study", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders actual screenshots and the remaining placeholder honestly", () => {
+  it("renders actual screenshots for every preview", () => {
     render(<InventoryProjectTrackingPage />);
 
     const previewSection = screen.getByRole("region", {
@@ -328,6 +328,11 @@ describe("Inventory & Project Tracking System case study", () => {
     ).toBeInTheDocument();
 
     const screenshots = [
+      {
+        title: "Inventory dashboard preview",
+        src: "/images/projects/inventory-dashboard.png",
+        alt: /dashboard showing portfolio totals/i,
+      },
       {
         title: "Inventory QR scan preview",
         src: "/images/projects/inventory-scan.png",
@@ -355,18 +360,6 @@ describe("Inventory & Project Tracking System case study", () => {
         within(figure).queryByText("Preview placeholder"),
       ).not.toBeInTheDocument();
     }
-
-    const dashboard = within(previewSection).getByRole("figure", {
-      name: "Inventory dashboard preview",
-    });
-
-    expect(
-      within(dashboard).getByText("Preview placeholder"),
-    ).toBeInTheDocument();
-    expect(
-      within(dashboard).getByText(/not an actual application screenshot/i),
-    ).toBeInTheDocument();
-    expect(dashboard.querySelector("img")).toBeNull();
   });
 
   it("shows the demo state approved for the project data", () => {

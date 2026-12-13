@@ -112,8 +112,7 @@ export default function InventoryProjectTrackingPage() {
               </ScrollReveal>
             </div>
             <p className="max-w-2xl text-pretty text-base leading-relaxed text-muted">
-              Screenshots are from the public demo. The dashboard preview remains
-              an illustrative placeholder until a sanitized screenshot is ready.
+              Screenshots are from the public demo.
             </p>
           </div>
 

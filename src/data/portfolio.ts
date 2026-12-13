@@ -314,7 +314,13 @@ export const inventoryProjectTrackingCaseStudy: InventoryCaseStudy = {
       id: "dashboard",
       title: "Inventory dashboard preview",
       description:
-        "A placeholder for a sanitized view of branch inventory records, stock movements, and summary information.",
+        "Branch portfolio overview with project totals, delivery status, and a school map.",
+      image: {
+        src: "/images/projects/inventory-dashboard.png",
+        alt: "PhilGEPS Tracker dashboard showing portfolio totals, status breakdown, recent deliveries, and a school map.",
+        width: 1920,
+        height: 2628,
+      },
     },
     {
       id: "inventory-scan",
