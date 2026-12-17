@@ -18,6 +18,11 @@ function getPreview(id: string) {
 describe("ProjectVisualPlaceholder", () => {
   it.each([
     {
+      id: "dashboard",
+      src: "/images/projects/inventory-dashboard.png",
+      alt: /dashboard showing portfolio totals/i,
+    },
+    {
       id: "inventory-scan",
       src: "/images/projects/inventory-scan.png",
       alt: /package qr scan screen/i,
@@ -43,18 +48,22 @@ describe("ProjectVisualPlaceholder", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("keeps the dashboard preview honestly labeled as a placeholder", () => {
-    const preview = getPreview("dashboard");
+  it("renders an illustrative placeholder when a preview has no screenshot", () => {
+    const preview = {
+      id: "dashboard" as const,
+      title: "Future project preview",
+      description: "An illustrative layout stands in until a screenshot is approved.",
+    };
 
     render(<ProjectVisualPlaceholder preview={preview} />);
 
     const figure = screen.getByRole("figure", { name: preview.title });
 
     expect(within(figure).getByText("Preview placeholder")).toBeInTheDocument();
+    expect(within(figure).getByText(preview.description)).toBeInTheDocument();
     expect(
       within(figure).getByText(/not an actual application screenshot/i),
     ).toBeInTheDocument();
-    expect(within(figure).getByText(preview.description)).toBeInTheDocument();
-    expect(figure.querySelector("img")).toBeNull();
+    expect(within(figure).queryByRole("img")).not.toBeInTheDocument();
   });
 });

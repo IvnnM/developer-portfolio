@@ -13,11 +13,11 @@ export default function ThemeToggle() {
     <button
       type="button"
       data-js-only="theme-toggle"
-      className="rounded-md border border-control-line px-2.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-surface"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-control-line text-foreground transition-colors hover:bg-surface"
       aria-label={`Switch to ${nextTheme} theme`}
       onClick={toggleTheme}
     >
-      <Icon icon={IconComponent} size={18} className="text-foreground" />
+      <Icon icon={IconComponent} size={16} className="text-foreground" />
       <span className="sr-only">
         {theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
       </span>

@@ -1,78 +1,88 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — The Waybill
+ * Design tokens — The Gallery Wall
  *
- * A compact, contrast-conscious palette rooted in the printed waybill — the
- * document that accompanies freight from origin to destination. Warm paper,
- * barcode-black text, routing-blue codes, and a priority-amber stamp used
- * sparingly. Every token pair meets WCAG 2.2 AA for its role
- * (text >= 4.5:1; UI boundaries >= 3:1).
+ * A quiet exhibition: plaster walls, ink, and oxblood hanging one shipped
+ * system as the work. Every token pair meets WCAG 2.1 AA for its role
+ * (text >= 4.5:1; interactive boundaries >= 3:1).
  *
- * Light theme rationale:
- *   --background: #fafaf9 (Packing Slip White) — page background
- *   --foreground: #1c1c1e (Barcode Black) — primary text
- *   --brand: #1e3a8a (Routing Blue) — interactive elements only
- *   --accent: #b45309 (Priority Amber) — single most important CTA per page
- *   --brand-ink / --accent-ink: white on both fills
- *   Signal colors (#15803d / #b91c1c / #b45309) for functional status only.
+ * Light theme (gallery daylight): plaster wall, ink text, oxblood accent.
+ * Dark theme (after-hours gallery): warm ink wall, plaster text, lifted rose.
  *
- * Dark theme rationale (re-lit dock, not an inversion):
- *   --background: #0c0c0e (Night Dock) — page background
- *   --foreground: #ededf0 (Label White) — primary text
- *   --brand: #60a5fa (Routing Blue lit) — interactive elements only
- *   --accent: #fbbf24 (Priority Amber lit) — single most important CTA per page
- *   --brand-ink / --accent-ink: dark on both fills
- *   Signal colors (#4ade80 / #f87171 / #fbbf24) for functional status only.
- *
- * Tokens are plain CSS custom properties on :root; Tailwind utilities are
- * generated from the `@theme inline` mapping below.
+ * Tokens are plain CSS custom properties; Tailwind utilities are generated
+ * from the `@theme inline` mapping below.
  */
 
 :root {
-  /* Light theme (default) — The Waybill: warm paper, routing-blue brand,
-     priority-amber accent, signal colors for functional status only. */
-  --background: #fafaf9;   /* Packing Slip White — page background — 16.3:1 on foreground */
-  --foreground: #1c1c1e;   /* Barcode Black — primary text — 16.3:1 on background */
-  --surface: #f0efed;      /* Corrugated Cardboard — raised/hover fills, cards */
-  --muted: #63636a;        /* Pencil Gray — secondary text — 5.7:1 on background */
-  --line: #e5e5e3;         /* Manifest Rule — decorative hairlines */
-  --control-line: #71717a; /* Control Line — interactive borders — 4.6:1 on background */
-  --skill-border: var(--control-line); /* skill-tag borders — matches control-line */
-  --brand: #1e3a8a;        /* Routing Blue — interactive elements only — 9.9:1 on background */
-  --brand-ink: #ffffff;    /* text on brand fills */
-  --accent: #b45309;       /* Priority Amber — single most important CTA per page — 4.8:1 on background */
-  --accent-ink: #ffffff;   /* text on accent fills — 5.0:1 on accent */
-  --signal-success: #15803d; /* success status — 4.8:1 on background */
-  --signal-error: #b91c1c;   /* error status — 6.2:1 on background */
-  --signal-warning: #b45309; /* warning status — 4.8:1 on background */
+  color-scheme: light;
+
+  --background: #f1eee8;
+  --foreground: #171614;
+  --surface: #e9e4da;
+  --muted: #625c52;
+  --line: #cfc8ba;
+  --control-line: #6a645a;
+  --skill-border: var(--control-line);
+  --brand: #5b2333;
+  --brand-ink: #fbf9f4;
+  --accent: #5b2333;
+  --accent-ink: #fbf9f4;
+  --signal-success: #2f6b46;
+  --signal-error: #9b2c2c;
+  --signal-warning: #8a5a12;
+
+  /* Paper mat, kept lit in both themes so the framed work reads as an object. */
+  --paper: #fbf9f4;
+  --paper-ink: #171614;
+  --paper-muted: #6d685f;
+  --paper-accent: #5b2333;
+
+  /* Wall light and frame shadows. */
+  --wall-glow: rgba(255, 255, 255, 0.6);
+  --wall-top: #f5f2ec;
+  --wall-bottom: #ebe6db;
+  --shadow-frame: 0 30px 60px -24px rgba(54, 40, 24, 0.42),
+    0 10px 22px -12px rgba(54, 40, 24, 0.24);
+  --shadow-frame-lift: 0 40px 72px -26px rgba(54, 40, 24, 0.48),
+    0 16px 28px -14px rgba(54, 40, 24, 0.26);
 
   /* Structure */
-  --leading-body: 1.6;     /* editorial line height */
-  --container-content: 72rem; /* aligns the header/footer container max width */
+  --leading-body: 1.65;
+  --container-content: 84rem;
 }
 
 /*
- * Manual system override: when JavaScript has stored/set an explicit choice,
- * it wins over the OS preference below.
+ * Manual override: a stored or explicit choice wins over the OS preference.
  */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
-    /* No-JS fallback: follow the OS preference. Dark dock re-lit, not an inversion. */
-    --background: #0c0c0e;   /* Night Dock — page background */
-    --foreground: #ededf0;   /* Label White — primary text — 16.7:1 on background */
-    --surface: #1a1a1d;      /* Dark Corrugated — raised/hover fills, cards */
-    --muted: #a3a3ab;        /* Dim Pencil — secondary text — 7.8:1 on background */
-    --line: #2a2a2e;         /* Manifest Rule — decorative hairlines */
-    --control-line: #8a8a93; /* Control Line — interactive borders — 5.7:1 on background */
-    --skill-border: var(--control-line); /* skill-tag borders — matches control-line */
-    --brand: #60a5fa;        /* Routing Blue lit — interactive elements only — 7.7:1 on background */
-    --brand-ink: #0c0c0e;    /* text on brand fills */
-    --accent: #fbbf24;       /* Priority Amber lit — single most important CTA per page — 11.7:1 on background */
-    --accent-ink: #0c0c0e;   /* text on accent fills */
-    --signal-success: #4ade80; /* success status — 11.2:1 on background */
-    --signal-error: #f87171;   /* error status — 7.1:1 on background */
-    --signal-warning: #fbbf24; /* warning status — 11.7:1 on background */
+    color-scheme: dark;
+    --background: #141210;
+    --foreground: #f1ede4;
+    --surface: #1d1a17;
+    --muted: #a9a294;
+    --line: #352f29;
+    --control-line: #9a9284;
+    --skill-border: var(--control-line);
+    --brand: #dca3ae;
+    --brand-ink: #141210;
+    --accent: #dca3ae;
+    --accent-ink: #141210;
+    --signal-success: #7fd1a0;
+    --signal-error: #f29b9b;
+    --signal-warning: #e9c16b;
+    --paper: #f4efe5;
+    --paper-ink: #171614;
+    --paper-muted: #625d54;
+    --paper-accent: #5b2333;
+    --wall-glow: rgba(255, 232, 208, 0.055);
+    --wall-top: #191613;
+    --wall-bottom: #100e0c;
+    --shadow-frame: 0 34px 68px -24px rgba(0, 0, 0, 0.78),
+      0 12px 26px -14px rgba(0, 0, 0, 0.55);
+    --shadow-frame-lift: 0 44px 80px -26px rgba(0, 0, 0, 0.85),
+      0 18px 32px -16px rgba(0, 0, 0, 0.6);
   }
 }
 
@@ -80,20 +90,31 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --background: #0c0c0e;
-  --foreground: #ededf0;
-  --surface: #1a1a1d;
-  --muted: #a3a3ab;
-  --line: #2a2a2e;
-  --control-line: #8a8a93;
+  --background: #141210;
+  --foreground: #f1ede4;
+  --surface: #1d1a17;
+  --muted: #a9a294;
+  --line: #352f29;
+  --control-line: #9a9284;
   --skill-border: var(--control-line);
-  --brand: #60a5fa;
-  --brand-ink: #0c0c0e;
-  --accent: #fbbf24;
-  --accent-ink: #0c0c0e;
-  --signal-success: #4ade80;
-  --signal-error: #f87171;
-  --signal-warning: #fbbf24;
+  --brand: #dca3ae;
+  --brand-ink: #141210;
+  --accent: #dca3ae;
+  --accent-ink: #141210;
+  --signal-success: #7fd1a0;
+  --signal-error: #f29b9b;
+  --signal-warning: #e9c16b;
+  --paper: #f4efe5;
+  --paper-ink: #171614;
+  --paper-muted: #625d54;
+  --paper-accent: #5b2333;
+  --wall-glow: rgba(255, 232, 208, 0.055);
+  --wall-top: #191613;
+  --wall-bottom: #100e0c;
+  --shadow-frame: 0 34px 68px -24px rgba(0, 0, 0, 0.78),
+    0 12px 26px -14px rgba(0, 0, 0, 0.55);
+  --shadow-frame-lift: 0 44px 80px -26px rgba(0, 0, 0, 0.85),
+    0 18px 32px -16px rgba(0, 0, 0, 0.6);
 }
 
 @theme inline {
@@ -112,28 +133,34 @@
   --color-signal-success: var(--signal-success);
   --color-signal-error: var(--signal-error);
   --color-signal-warning: var(--signal-warning);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-muted: var(--paper-muted);
+  --color-paper-accent: var(--paper-accent);
 
   /* Typography */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-jakarta-sans);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-fragment-mono);
+  --font-display: var(--font-bodoni-moda);
   --leading-body: var(--leading-body);
 
   /* Layout */
   --container-content: var(--container-content);
 
   /* Motion */
-  --animate-hero-reveal: hero-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-section-reveal: section-reveal 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-reveal: hero-reveal 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-section-reveal: section-reveal 640ms cubic-bezier(0.16, 1, 0.3, 1)
+    both;
+  --animate-rule-draw: rule-draw 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-plate-settle: plate-settle 960ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /*
- * Homepage intro reveal.
+ * Homepage intro reveal — "The hang".
  *
- * The utility is applied through Tailwind's `motion-safe` variant, so the
- * animation is omitted entirely under `prefers-reduced-motion: reduce`.
- * Only opacity and transform animate, avoiding layout shifts, and the base
- * state stays fully visible when CSS animations are unsupported.
+ * Applied through Tailwind's `motion-safe` variant so the animation is omitted
+ * entirely under `prefers-reduced-motion: reduce`. Only opacity and transform
+ * animate, and the base state stays fully visible without animation support.
  */
 @keyframes hero-reveal {
   from {
@@ -147,13 +174,7 @@
   }
 }
 
-/*
- * Section header scroll reveal.
- *
- * Applied via IntersectionObserver in ScrollReveal client component.
- * Uses the same easing as hero-reveal for consistency.
- * Respects prefers-reduced-motion via the media query below.
- */
+/* Scroll-reveal primitive (ScrollReveal component), same easing. */
 @keyframes section-reveal {
   from {
     opacity: 0;
@@ -166,23 +187,139 @@
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  line-height: var(--leading-body);
-  -webkit-font-smoothing: antialiased;
+/* A drawn rule, scaling down from its top edge. */
+@keyframes rule-draw {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
 }
 
-/* Display font for headlines — distinctive, variable weight, optical sizing */
-.font-display {
-  font-family: var(--font-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+/* A framed work settling onto the wall. */
+@keyframes plate-settle {
+  from {
+    opacity: 0;
+    transform: translateY(1.1rem) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+html {
+  caret-color: var(--brand);
+  scrollbar-color: var(--control-line) var(--background);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  line-height: var(--leading-body);
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--control-line);
+  border: 2px solid var(--background);
+  border-radius: 999px;
 }
 
 /* Single, consistent keyboard focus affordance across the site. */
 :focus-visible {
   outline: 2px solid var(--brand);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+/* Default link underline geometry belongs to the design system too. */
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* Display face fallback: Bodoni Moda with a serif companion. */
+.font-display {
+  font-family: var(--font-bodoni-moda), "Bodoni Moda", Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+/* The lit plaster wall: a soft gallery wash over the theme background. */
+.wall-surface {
+  background-color: var(--background);
+  background-image: radial-gradient(
+      1100px 640px at 74% 10%,
+      var(--wall-glow),
+      transparent 62%
+    ),
+    linear-gradient(
+      180deg,
+      var(--wall-top) 0%,
+      var(--background) 56%,
+      var(--wall-bottom) 100%
+    );
+}
+
+/* A hairline on the wall that fades out at both ends. */
+.wall-line {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--line) 12%,
+    var(--line) 88%,
+    transparent
+  );
+}
+
+/* A paper mat with an ink frame, an inset hairline, and a soft offset shadow. */
+.frame-mat {
+  position: relative;
+  background-color: var(--paper);
+  border: 1px solid var(--paper-ink);
+  box-shadow: var(--shadow-frame), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition:
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.frame-mat::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(23, 22, 20, 0.14);
+  pointer-events: none;
+}
+
+/* "The hang": the framed work lifts when a visitor engages with the exhibit. */
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit:hover .frame-mat,
+  .exhibit:focus-within .frame-mat {
+    transform: translateY(-6px);
+    box-shadow:
+      var(--shadow-frame-lift),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
 }
 
 /* Respect visitors who prefer reduced motion. */
@@ -191,6 +328,7 @@ body {
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
