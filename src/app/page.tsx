@@ -117,10 +117,7 @@ export default function Home() {
                 <span aria-hidden="true" className="mx-2">
                   ·
                 </span>
-                <span>
-                  <span className="text-foreground">Stack:</span> PHP · MySQL ·
-                  JavaScript · Bootstrap
-                </span>
+                <span>Production web &amp; mobile applications</span>
               </p>
             </div>
 
