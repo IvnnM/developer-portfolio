@@ -8,11 +8,11 @@ import {
 
 const exhibitNotes = [
   {
-    label: "The brief",
+    label: "The problem",
     text: inventoryProjectTrackingCaseStudy.problem.intro[0],
   },
   {
-    label: "The intervention",
+    label: "The solution",
     text: inventoryProjectTrackingCaseStudy.solution.intro[1],
   },
   {
@@ -38,7 +38,7 @@ const indexEntries = [
     folio: "04",
     title: "Projects",
     href: "/projects",
-    note: "The selected work, with the live inventory system as plate 01.",
+    note: "The selected work, featuring the live inventory system.",
   },
   {
     folio: "05",
@@ -68,7 +68,7 @@ export default function Home() {
                   01
                 </span>
                 <span className="pb-1 font-mono text-xs uppercase leading-[1.5] tracking-[0.16em] text-muted">
-                  Selected work
+                  Featured project
                   <span className="block text-foreground">
                     Inventory &amp; project tracking
                   </span>
@@ -112,44 +112,16 @@ export default function Home() {
                 </div>
               </div>
 
-              <dl className="mt-8 grid grid-cols-2 gap-x-5 gap-y-3.5 border-t border-line pt-4 font-mono text-xs uppercase leading-[1.55] tracking-[0.1em] text-muted motion-safe:animate-hero-reveal [animation-delay:250ms] sm:gap-x-7">
-                <div>
-                  <dt className="tracking-[0.14em]">Artist</dt>
-                  <dd className="mt-1 break-words text-xs font-medium tracking-[0.05em] text-foreground">
-                    Ivan Medrano
-                  </dd>
-                </div>
-                <div>
-                  <dt className="tracking-[0.14em]">Discipline</dt>
-                  <dd className="mt-1 break-words text-xs font-medium tracking-[0.05em] text-foreground">
-                    Full-Stack Developer
-                  </dd>
-                </div>
-                <div>
-                  <dt className="tracking-[0.14em]">Work</dt>
-                  <dd className="mt-1 break-words text-xs font-medium tracking-[0.05em] text-foreground">
-                    {inventoryProject.title}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="tracking-[0.14em]">Collection</dt>
-                  <dd className="mt-1 break-words text-xs font-medium tracking-[0.05em] text-foreground">
-                    {inventoryProject.organization}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="tracking-[0.14em]">Media</dt>
-                  <dd className="mt-1 break-words text-xs font-medium tracking-[0.05em] text-foreground">
-                    PHP · MySQL · JavaScript · Bootstrap
-                  </dd>
-                </div>
-                <div>
-                  <dt className="tracking-[0.14em]">Status</dt>
-                  <dd className="mt-1 break-words text-xs font-medium tracking-[0.05em] text-foreground">
-                    In production, 2026
-                  </dd>
-                </div>
-              </dl>
+              <p className="mt-8 break-words border-t border-line pt-4 font-mono text-xs uppercase leading-[1.55] tracking-[0.1em] text-muted motion-safe:animate-hero-reveal [animation-delay:250ms]">
+                <span className="text-foreground">Full-Stack Developer</span>
+                <span aria-hidden="true" className="mx-2">
+                  ·
+                </span>
+                <span>
+                  <span className="text-foreground">Stack:</span> PHP · MySQL ·
+                  JavaScript · Bootstrap
+                </span>
+              </p>
             </div>
 
             <div className="relative min-w-0 lg:pl-8">
@@ -187,7 +159,7 @@ export default function Home() {
                     </span>
                     {inventoryProject.organization}
                     <br />
-                    Web application, 2026
+                    Web application
                   </div>
 
                   <span
@@ -201,8 +173,6 @@ export default function Home() {
                     <span className="block text-xs font-medium tracking-[0.05em] text-foreground">
                       In production
                     </span>
-                    Authenticated system
-                    <br />
                     <Link
                       href={caseStudyHref}
                       className="mt-1 inline-flex items-center gap-1.5 text-foreground underline-offset-4 transition-colors hover:text-brand hover:underline focus-visible:underline"
@@ -225,7 +195,7 @@ export default function Home() {
           </div>
 
           <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 border-t border-line py-4 font-mono text-xs uppercase tracking-[0.14em] text-muted">
-            <span>Exhibition 01 — Selected work</span>
+            <span>Featured project</span>
             <span className="font-medium text-foreground">
               Turns manual work into software.
             </span>
@@ -245,10 +215,10 @@ export default function Home() {
               className="max-w-[13ch] break-words font-display text-[clamp(2.3rem,4.2vw,3.4rem)] font-medium leading-[1.05] tracking-[-0.035em] text-foreground"
             >
               One system,{" "}
-              <em className="font-normal italic text-brand">hung in full.</em>
+              <em className="font-normal italic text-brand">end to end.</em>
             </h2>
             <p className="shrink-0 font-mono text-xs uppercase tracking-[0.16em] text-muted">
-              Plate 01 — Catalogue note
+              Project overview
             </p>
           </div>
 
@@ -297,7 +267,7 @@ export default function Home() {
               id="index-heading"
               className="break-words font-display text-[clamp(2.3rem,4.2vw,3.4rem)] font-medium leading-[1.05] tracking-[-0.035em] text-foreground"
             >
-              Plan your visit
+              Explore the portfolio
             </h2>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
               Index 02 — 05
@@ -329,7 +299,7 @@ export default function Home() {
                     </p>
                   </div>
                   <span className="mt-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-foreground">
-                    Open
+                    View
                     <Icon
                       icon={ArrowRight}
                       size={13}

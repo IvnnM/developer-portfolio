@@ -195,7 +195,7 @@ export const inventoryProject: Project = {
   ],
 };
 
-// Add future approved projects here so the gallery remains data-driven.
+// Add future approved projects here so the projects page remains data-driven.
 export const projects: readonly Project[] = [inventoryProject];
 
 export const inventoryProjectTrackingCaseStudy: InventoryCaseStudy = {

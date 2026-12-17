@@ -168,7 +168,7 @@ A warm, quiet gallery palette: plaster and paper neutrals, ink text, and a singl
 
 ### Hierarchy
 - **Display Hero** (500, `clamp(2.75rem, 5.2vw, 3.75rem)`, 1.02): the homepage claim, with exactly one italic accent word in oxblood/rose.
-- **Display Section** (500, `clamp(2.3rem, 4.2vw, 3.4rem)`, 1.05): homepage band headings ("One system, hung in full.", "Plan your visit", closing line).
+- **Display Section** (500, `clamp(2.3rem, 4.2vw, 3.4rem)`, 1.05): homepage band headings ("One system, end to end.", "Explore the portfolio", closing line).
 - **Display Page** (500, `clamp(2.75rem, 6vw, 4.25rem)`, 1.0): interior route H1s — About, Experience, Projects, Contact, Résumé name.
 - **Display Plate** (400, 4.875rem / 78px desktop, 4rem / 64px mobile, 0.78): oversized "01" plate numerals and the folio numerals on route headers; tight tracking makes them read as stamped collection numbers.
 - **Title** (500, 1.65rem, 1.15): project card titles, index entries, and card headings; larger case-study and résumé section headings step up to `title-lg`.
@@ -184,7 +184,7 @@ A warm, quiet gallery palette: plaster and paper neutrals, ink text, and a singl
 
 The page sits on a centered content rail of 1344px (`content-max`) with 24px horizontal page padding. Sections alternate between the plaster wall and the darker wall panel, separated by full-width hairlines and 64px/80px vertical padding. The sticky header holds a name/role lockup on the left, mono navigation in the middle at desktop width, and the Résumé link plus circular controls on the right; below the `lg` breakpoint the nav collapses into a 44px menu toggle and a stacked list.
 
-The homepage first viewport is a 0.9fr / 1.1fr split: left holds the plate row, Display Hero, lede, primary/secondary buttons, and a two-column museum label grid; right holds a vertical wall line, the framed dashboard screenshot, and a three-part plaque. A flex-wrap floor strip closes the viewport. Below `lg`, the two columns stack in that same reading order. Beneath it, the catalogue note uses a 0.85fr / 1.15fr split, and the index is a four-column ruled grid with 1px hairline gaps. Project cards use a 1.08fr / 0.92fr image-and-text split at desktop width. Framed screenshots sit in 4:3 windows with top-anchored cover cropping.
+The homepage first viewport is a 0.9fr / 1.1fr split: left holds the plate row, Display Hero, lede, primary/secondary buttons, and a compact role + stack line; right holds a vertical wall line, the framed dashboard screenshot, and a three-part plaque. A flex-wrap floor strip closes the viewport. Below `lg`, the two columns stack in that same reading order. Beneath it, the catalogue note uses a 0.85fr / 1.15fr split, and the index is a four-column ruled grid with 1px hairline gaps. Project cards use a 1.08fr / 0.92fr image-and-text split at desktop width. Framed screenshots sit in 4:3 windows with top-anchored cover cropping.
 
 Spacing is rhythmic rather than dense: 16px mat padding, 20–24px component gaps, 56–64px column gaps, and 64px→80px band padding. Text measures stay constrained (`58ch`–`68ch` for prose, `34rem` for the hero headline).
 
@@ -224,7 +224,7 @@ The geometry is rigorously rectilinear: work windows, paper mats, buttons, index
 
 ### Cards / Containers
 - **Case study cards:** square 1px hairline border on the wall color, split into a matted screenshot panel on `wall-surface` and a padded text panel (24px→40px). They sit in a stacked column with 24px gaps, never in a dense grid.
-- **Index cells:** square cells divided by 1px `hairline` gaps, 200px minimum height, 24px→28px padding, with the folio numeral top-left and the "Open →" label bottom-left; hover tints the cell to `wall-surface`.
+- **Index cells:** square cells divided by 1px `hairline` gaps, 200px minimum height, 24px→28px padding, with the folio numeral top-left and the "View →" label bottom-left; hover tints the cell to `wall-surface`.
 - **Museum plaque:** a borderless three-part caption beneath a framed work — title/organization/medium on the left, oxblood numeral in the center, production status and case-study link on the right — all in Fragment Mono uppercase with foreground values.
 
 ### Navigation

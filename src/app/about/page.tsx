@@ -26,7 +26,7 @@ export default function AboutPage() {
               About
             </h1>
             <p className="shrink-0 font-mono text-xs uppercase tracking-[0.16em] text-muted">
-              Plate 02 — Background &amp; skills
+              Background &amp; skills
             </p>
           </div>
 

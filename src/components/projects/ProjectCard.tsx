@@ -43,7 +43,7 @@ export default function ProjectCard({
                 </div>
               </div>
               <figcaption className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-muted">
-                Plate 01 — Live dashboard, public demo
+                Live dashboard, public demo
               </figcaption>
             </div>
           </figure>

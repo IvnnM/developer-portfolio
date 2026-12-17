@@ -71,7 +71,7 @@ export default function ContactPage() {
                 Let&apos;s connect.
               </p>
               <p className="mt-4 font-mono text-xs uppercase tracking-[0.16em] text-muted">
-                Plate 05 — Contact
+                Contact
               </p>
             </div>
             <p className="max-w-[58ch] break-words text-pretty text-base leading-[1.7] text-muted sm:text-lg">

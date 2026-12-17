@@ -85,7 +85,7 @@ export default function InventoryProjectTrackingPage() {
               01
             </span>
             <p className="break-words font-mono text-xs uppercase tracking-[0.16em] text-muted">
-              Case study — Web application, 2026
+              Case study — Web application
             </p>
           </div>
 

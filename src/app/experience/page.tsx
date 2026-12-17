@@ -29,7 +29,7 @@ export default function ExperiencePage() {
               </p>
             </div>
             <p className="shrink-0 font-mono text-xs uppercase tracking-[0.16em] text-muted">
-              Plate 03 — Career
+              Career
             </p>
           </div>
         </header>

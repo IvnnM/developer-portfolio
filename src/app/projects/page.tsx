@@ -39,7 +39,7 @@ export default function ProjectsPage() {
               </p>
             </div>
             <p className="shrink-0 font-mono text-xs uppercase tracking-[0.16em] text-muted">
-              Plate 04 — Selected work
+              Selected work
             </p>
           </div>
         </header>
