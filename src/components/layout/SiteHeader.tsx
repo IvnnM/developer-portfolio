@@ -17,29 +17,40 @@ const navigationLinks = [
 
 function MobileNavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
-  return (
-    <ul className="flex flex-col gap-4 text-sm">
-      {navigationLinks.map((link) => (
-        <li key={link.href}>
-          <Link
-            href={link.href}
-            onClick={onNavigate}
-            className={
-              pathname === link.href
-                ? "text-foreground underline-offset-4 hover:text-foreground hover:underline"
-                : "text-muted underline-offset-4 hover:text-foreground hover:underline"
-            }
-          >
-            {link.label}
-          </Link>
-        </li>
-      ))}
 
-      <li>
+  return (
+    <ul className="flex flex-col font-mono text-xs uppercase tracking-[0.14em]">
+      {navigationLinks.map((link) => {
+        const isCurrent = pathname === link.href;
+
+        return (
+          <li key={link.href} className="border-b border-line last:border-b-0">
+            <Link
+              href={link.href}
+              onClick={onNavigate}
+              aria-current={isCurrent ? "page" : undefined}
+              className={`flex min-h-11 items-center py-2 transition-colors ${
+                isCurrent
+                  ? "text-foreground"
+                  : "text-muted hover:text-foreground"
+              }`}
+            >
+              {link.label}
+            </Link>
+          </li>
+        );
+      })}
+
+      <li className="border-b border-line last:border-b-0">
         <Link
           href="/resume"
           onClick={onNavigate}
-          className="text-muted underline-offset-4 hover:text-foreground hover:underline"
+          aria-current={pathname === "/resume" ? "page" : undefined}
+          className={`flex min-h-11 items-center py-2 transition-colors ${
+            pathname === "/resume"
+              ? "text-foreground"
+              : "text-muted hover:text-foreground"
+          }`}
         >
           Résumé
         </Link>
@@ -65,40 +76,53 @@ export default function SiteHeader() {
   }
 
   return (
-    <header className="border-b border-line px-6 py-4">
-      <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-6 gap-y-3">
+    <header className="sticky top-0 z-40 border-b border-line bg-background px-6">
+      <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-8 gap-y-3 py-3.5">
         <Link
           href="/"
-          className="min-w-0 break-words font-semibold tracking-tight text-foreground underline-offset-4 hover:underline"
+          className="group min-w-0 break-words py-1 leading-none text-foreground"
           aria-label="Ivan Medrano"
         >
-          Ivan Medrano
+          <span className="block font-sans text-xs font-semibold uppercase tracking-[0.22em] transition-colors group-hover:text-brand">
+            Ivan Medrano
+          </span>
+          <span className="mt-1.5 block font-mono text-xs uppercase tracking-[0.15em] text-muted">
+            Full-stack developer
+          </span>
         </Link>
 
         {/* Desktop navigation */}
         <nav aria-label="Primary navigation" className="hidden lg:block">
-          <ul className="flex items-center gap-6 text-sm">
-            {navigationLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className={
-                    pathname === link.href
-                      ? "text-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                      : "text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                  }
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+          <ul className="flex items-center gap-7 font-mono text-xs uppercase tracking-[0.16em]">
+            {navigationLinks.map((link) => {
+              const isCurrent = pathname === link.href;
+
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={isCurrent ? "page" : undefined}
+                    className={`inline-block border-b py-1 transition-colors ${
+                      isCurrent
+                        ? "border-brand text-foreground"
+                        : "border-transparent text-muted hover:text-foreground"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-3 lg:ml-0">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2 sm:gap-3 lg:ml-0">
           <Link
             href="/resume"
-            className="hidden text-sm text-muted underline-offset-4 hover:text-foreground hover:underline lg:inline-block"
+            aria-current={pathname === "/resume" ? "page" : undefined}
+            className={`hidden min-h-11 items-center px-2 font-mono text-xs uppercase tracking-[0.16em] transition-colors hover:text-foreground lg:inline-flex ${
+              pathname === "/resume" ? "text-foreground" : "text-muted"
+            }`}
           >
             Résumé
           </Link>
@@ -111,7 +135,7 @@ export default function SiteHeader() {
             ref={menuButtonRef}
             type="button"
             data-js-only="mobile-menu"
-            className="rounded-md border border-control-line px-2.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-surface lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-control-line text-foreground transition-colors hover:bg-surface lg:hidden"
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
@@ -139,7 +163,7 @@ export default function SiteHeader() {
         id="mobile-navigation"
         aria-label="Mobile navigation"
         hidden={!isMenuOpen}
-        className="mt-4 rounded-lg border border-line p-4 lg:hidden"
+        className="mx-auto mt-4 max-w-content border-t border-line pb-3 pt-2 lg:hidden"
         onKeyDown={handleEscape}
       >
         <MobileNavigationLinks onNavigate={closeMenu} />
@@ -154,7 +178,7 @@ export default function SiteHeader() {
         <style>{`[data-js-only]{display:none!important}`}</style>
         <nav
           aria-label="Primary navigation"
-          className="mt-4 rounded-lg border border-line p-4 lg:hidden"
+          className="mx-auto mt-4 max-w-content border-t border-line pb-3 pt-2 lg:hidden"
         >
           <MobileNavigationLinks />
         </nav>

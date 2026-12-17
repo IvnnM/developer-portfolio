@@ -2,11 +2,7 @@ import type { Metadata } from "next";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import Icon from "@/components/ui/Icon";
 import { School } from "lucide-react";
-import {
-  aboutParagraphs,
-  education,
-  skillCategories,
-} from "@/data/portfolio";
+import { aboutParagraphs, education, skillCategories } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "About | Personal Developer Portfolio",
@@ -18,37 +14,37 @@ export default function AboutPage() {
   return (
     <section
       aria-labelledby="about-heading"
-      className="flex flex-1 flex-col bg-background px-6 py-16 sm:py-20 lg:py-24"
+      className="wall-surface flex flex-1 flex-col px-6 py-12 sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-content">
-        <header className="max-w-4xl motion-safe:animate-hero-reveal">
-          <p className="mb-6 flex flex-wrap items-center gap-3 break-words font-mono text-xs uppercase tracking-[0.2em] text-muted">
-            <span aria-hidden="true" className="h-px w-8 bg-muted" />
-            Background & Skills
-          </p>
+        <header className="motion-safe:animate-hero-reveal">
+          <div className="flex flex-col gap-5 border-b border-line pb-7 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+            <h1
+              id="about-heading"
+              className="break-words text-balance font-display text-[clamp(2.75rem,6vw,4.25rem)] font-medium leading-[1.0] tracking-[-0.04em] text-foreground"
+            >
+              About
+            </h1>
+            <p className="shrink-0 font-mono text-xs uppercase tracking-[0.16em] text-muted">
+              Plate 02 — Background &amp; skills
+            </p>
+          </div>
 
-          <h1
-            id="about-heading"
-            className="break-words text-balance text-[clamp(2.5rem,6vw,4rem)] font-display font-semibold leading-[1.05] tracking-[-0.03em] text-foreground"
-          >
-            About
-          </h1>
-
-          <div className="mt-7 max-w-3xl space-y-5 text-pretty text-lg leading-relaxed text-muted">
+          <div className="mt-7 max-w-[68ch] space-y-5 break-words text-pretty text-base leading-[1.75] text-muted sm:text-lg">
             {aboutParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
         </header>
 
-        <div className="mt-12 sm:mt-14 grid gap-12 border-t border-line pt-12 lg:mt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:pt-14">
+        <div className="mt-12 grid gap-12 border-t border-line pt-12 sm:mt-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:pt-14">
           <section aria-labelledby="education-heading">
             <ScrollReveal delay={100}>
-              <div className="flex items-center gap-3">
-                <Icon icon={School} size={16} className="text-muted" />
+              <div className="flex items-center gap-3 border-b border-line pb-3">
+                <Icon icon={School} size={16} className="text-brand" />
                 <h2
                   id="education-heading"
-                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-muted"
+                  className="break-words font-display text-[1.65rem] font-medium leading-tight tracking-[-0.02em] text-foreground"
                 >
                   Education
                 </h2>
@@ -56,14 +52,14 @@ export default function AboutPage() {
             </ScrollReveal>
 
             <div className="mt-6 border-l border-line pl-5 sm:pl-6">
-              <h3 className="break-words text-xl font-semibold tracking-tight text-foreground">
+              <h3 className="break-words font-display text-[1.4rem] font-medium leading-snug tracking-[-0.01em] text-foreground">
                 {education.degree}
               </h3>
               <p className="mt-2 text-base text-muted">{education.major}</p>
               <p className="mt-4 text-sm font-medium text-foreground">
                 {education.institution}
               </p>
-              <p className="mt-1 font-mono text-xs uppercase tracking-[0.15em] text-muted">
+              <p className="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-muted">
                 {education.period}
               </p>
             </div>
@@ -71,14 +67,15 @@ export default function AboutPage() {
 
           <section aria-labelledby="skills-heading">
             <ScrollReveal delay={200}>
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-6 bg-muted" />
+              <div className="flex items-center gap-3 border-b border-line pb-3">
+                <span aria-hidden="true" className="h-1.5 w-1.5 bg-brand" />
                 <h2
                   id="skills-heading"
-                  className="break-words font-mono text-sm uppercase tracking-[0.2em] text-muted"
+                  className="break-words font-display text-[1.65rem] font-medium leading-tight tracking-[-0.02em] text-foreground"
                 >
                   Skills
                 </h2>
+                <span aria-hidden="true" className="ml-2 h-px flex-1 bg-line" />
               </div>
             </ScrollReveal>
 
@@ -87,10 +84,13 @@ export default function AboutPage() {
                 const headingId = `${category.id}-heading`;
 
                 return (
-                  <div key={category.id}>
+                  <div
+                    key={category.id}
+                    className="border-t border-line pt-4"
+                  >
                     <h3
                       id={headingId}
-                      className="break-words text-base font-semibold tracking-tight text-foreground"
+                      className="break-words font-sans text-xs font-semibold uppercase tracking-[0.14em] text-foreground"
                     >
                       {category.title}
                     </h3>
@@ -102,7 +102,7 @@ export default function AboutPage() {
                       {category.skills.map((skill) => (
                         <li
                           key={skill}
-                          className="max-w-full break-words rounded-lg border border-skill-border bg-surface px-3 py-1 text-sm leading-normal text-foreground"
+                          className="max-w-full break-words border border-skill-border bg-surface px-2.5 py-1 text-[0.78rem] leading-normal text-foreground"
                         >
                           {skill}
                         </li>

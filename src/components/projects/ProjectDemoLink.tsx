@@ -2,7 +2,7 @@ import Icon from "@/components/ui/Icon";
 import { ExternalLink } from "lucide-react";
 
 const BASE_CLASSES =
-  "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-6 py-3 text-center text-sm font-medium sm:w-auto";
+  "inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 text-center font-mono text-xs uppercase tracking-[0.14em] transition-colors sm:w-auto";
 
 interface ProjectDemoLinkProps {
   title: string;
@@ -22,7 +22,7 @@ export default function ProjectDemoLink({
         className={`${BASE_CLASSES} cursor-not-allowed border border-line bg-surface text-muted`}
       >
         Live Demo
-        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.15em]">
+        <span className="border border-line px-2 py-0.5 font-mono text-xs uppercase tracking-[0.12em]">
           Coming Soon
         </span>
       </button>
@@ -35,10 +35,10 @@ export default function ProjectDemoLink({
       target="_blank"
       rel="noreferrer noopener"
       aria-label={`Live demo for ${title}`}
-      className={`${BASE_CLASSES} bg-brand text-brand-ink transition-colors hover:bg-brand/90`}
+      className={`${BASE_CLASSES} border border-foreground bg-foreground text-background hover:border-brand hover:bg-brand hover:text-brand-ink`}
     >
       Live Demo
-      <Icon icon={ExternalLink} size={16} className="text-brand-ink" />
+      <Icon icon={ExternalLink} size={14} className="text-current" />
     </a>
   );
 }
