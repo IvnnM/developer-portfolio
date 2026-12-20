@@ -293,13 +293,23 @@ describe("Capstone e-commerce demo case study", () => {
     expect(screen.getByText(OUTCOMES_CLOSING)).toBeInTheDocument();
   });
 
-  it("labels the previews as honest placeholders with no screenshots", () => {
+  it("renders the three approved live-demo screenshots", () => {
     render(<CapstoneECommerceDemoPage />);
 
     const article = screen.getByRole("article", { name: PROJECT.title });
 
-    expect(screen.getAllByText("Preview placeholder")).toHaveLength(3);
-    expect(article.querySelectorAll("img")).toHaveLength(0);
+    expect(screen.queryByText("Preview placeholder")).not.toBeInTheDocument();
+
+    const images = article.querySelectorAll("img");
+
+    expect(images).toHaveLength(3);
+
+    for (const image of images) {
+      expect(image.getAttribute("src")).toMatch(
+        /^\/images\/projects\/capstone-(storefront|dashboard|route)\.png$/,
+      );
+      expect(image.getAttribute("alt")?.trim()).toBeTruthy();
+    }
   });
 
   it("only uses approved links and makes no invented claims", () => {

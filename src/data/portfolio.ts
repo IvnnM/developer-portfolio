@@ -354,18 +354,36 @@ export const capstoneCaseStudy: CaseStudy = {
       title: "Customer storefront preview",
       description:
         "The DKAT Store catalog with cart and checkout, from the public demo.",
+      image: {
+        src: "/images/projects/capstone-storefront.png",
+        alt: "DKAT Store customer storefront showing the pool supplies catalog, prices, stock levels, cart, and active customer role.",
+        width: 1905,
+        height: 1825,
+      },
     },
     {
       id: "dashboard",
       title: "Personnel dashboard preview",
       description:
         "Stat cards, sales trend, revenue map, and low-stock items, from the public demo.",
+      image: {
+        src: "/images/projects/capstone-dashboard.png",
+        alt: "DKAT personnel dashboard showing transaction and revenue totals, sales trend, provincial revenue, top products, low-stock items, and the Region IV-A revenue map.",
+        width: 1905,
+        height: 1928,
+      },
     },
     {
       id: "route",
       title: "Route optimization preview",
       description:
         "Numbered delivery stops and the optimized route on the map, from the public demo.",
+      image: {
+        src: "/images/projects/capstone-route.png",
+        alt: "DKAT personnel route optimization screen showing four selected Region IV-A delivery stops and an interactive delivery route map.",
+        width: 1920,
+        height: 1080,
+      },
     },
   ],
 };

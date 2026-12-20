@@ -113,7 +113,15 @@ describe("portfolio content invariants", () => {
     expect(previewIds).toEqual(["storefront", "dashboard", "route"]);
 
     for (const preview of capstoneCaseStudy.previews) {
-      expect(preview.image).toBeUndefined();
+      expect(preview.image?.src).toMatch(
+        /^\/images\/projects\/[^/]+\.(png|webp|jpe?g)$/,
+      );
+      expect(preview.image?.alt.trim().length).toBeGreaterThan(0);
+      expect(preview.image?.width).toBeGreaterThan(0);
+      expect(preview.image?.height).toBeGreaterThan(0);
+      expect(
+        existsSync(join(process.cwd(), "public", preview.image?.src ?? "")),
+      ).toBe(true);
     }
   });
 
