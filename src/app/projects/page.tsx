@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import ProjectCard from "@/components/projects/ProjectCard";
 import {
+  capstoneCaseStudy,
+  capstoneProject,
   inventoryProject,
   inventoryProjectTrackingCaseStudy,
   projects,
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
 
 const projectImages: Record<string, ProjectPreviewImage | undefined> = {
   [inventoryProject.slug]: inventoryProjectTrackingCaseStudy.previews[0].image,
+  [capstoneProject.slug]: capstoneCaseStudy.previews[0].image,
 };
 
 export default function ProjectsPage() {

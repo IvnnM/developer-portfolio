@@ -84,6 +84,23 @@ describe("Projects gallery", () => {
     }
   });
 
+  it("shows the approved storefront image in the capstone card", () => {
+    render(<ProjectsPage />);
+
+    const projectCard = screen.getByRole("article", {
+      name: CAPSTONE_PROJECT.title,
+    });
+
+    const image = within(projectCard).getByRole("img", {
+      name: /DKAT Store customer storefront/i,
+    });
+
+    expect(image).toHaveAttribute(
+      "src",
+      "/images/projects/capstone-e-commerce-demo/storefront.png",
+    );
+  });
+
   it("lists the approved primary technologies for each project", () => {
     render(<ProjectsPage />);
 
