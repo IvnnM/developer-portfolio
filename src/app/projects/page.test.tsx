@@ -23,7 +23,7 @@ const FEATURED_PROJECT = {
 } as const;
 
 const CAPSTONE_PROJECT = {
-  title: "DKAT E-Commerce & Route Optimization Demo",
+  title: "E-Commerce & Route Optimization Demo",
   organization:
     "DKAT Chlorine and Swimming Pool Supply Trading (Capstone Project)",
   summary:

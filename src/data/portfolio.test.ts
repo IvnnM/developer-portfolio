@@ -86,7 +86,7 @@ describe("portfolio content invariants", () => {
     expect(projects).toContain(capstoneProject);
     expect(capstoneProject.slug).toBe("capstone-e-commerce-demo");
     expect(capstoneProject.title).toBe(
-      "DKAT E-Commerce & Route Optimization Demo",
+      "E-Commerce & Route Optimization Demo",
     );
     expect(capstoneProject.organization).toBe(
       "DKAT Chlorine and Swimming Pool Supply Trading (Capstone Project)",
@@ -106,6 +106,12 @@ describe("portfolio content invariants", () => {
     expect(capstoneCaseStudy.problem.challenges.length).toBeGreaterThan(0);
     expect(capstoneCaseStudy.solution.qrFeatures.length).toBeGreaterThan(0);
     expect(capstoneCaseStudy.features.length).toBeGreaterThan(0);
+    expect(capstoneCaseStudy.features).toHaveLength(3);
+    expect(capstoneCaseStudy.features.map((feature) => feature.title)).toEqual([
+      "GIS demand and revenue mapping",
+      "GIS-based route optimization",
+      "Sales and inventory management",
+    ]);
     expect(capstoneCaseStudy.outcomes.improvements.length).toBeGreaterThan(0);
 
     const previewIds = capstoneCaseStudy.previews.map((preview) => preview.id);

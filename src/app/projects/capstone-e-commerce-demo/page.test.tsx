@@ -5,7 +5,7 @@ import { capstoneProject } from "@/data/portfolio";
 import CapstoneECommerceDemoPage from "./page";
 
 const PROJECT = {
-  title: "DKAT E-Commerce & Route Optimization Demo",
+  title: "E-Commerce & Route Optimization Demo",
   organization:
     "DKAT Chlorine and Swimming Pool Supply Trading (Capstone Project)",
   summary:
@@ -94,28 +94,16 @@ const SOLUTION_CLOSING =
 
 const HIGHLIGHTED_FEATURES = [
   [
-    "Sales and analytics dashboard",
-    "Real-time transaction and revenue totals, pending and to-ship counts, a monthly sales trend, top-selling products, and a low-stock table.",
+    "GIS demand and revenue mapping",
+    "The system maps revenue and demand across Batangas, Cavite, Laguna, Quezon, and Rizal, helping the business tailor inventory distribution and see high-demand areas by location.",
   ],
   [
-    "GIS revenue and demand map",
-    "Revenue across Batangas, Cavite, Laguna, Quezon, and Rizal drawn city by city, with per-city order counts and top products.",
+    "GIS-based route optimization",
+    "To-ship delivery stops are sequenced into an efficient route with road geometry, reducing travel time and operating costs while keeping deliveries reliable.",
   ],
   [
-    "Product and inventory management",
-    "A searchable catalog with stock levels, restock thresholds, and status badges, visible immediately in the customer shop.",
-  ],
-  [
-    "Transaction management",
-    "A tabbed order workspace covering pending, to-ship, delivered, and declined, with stock restored when an order is declined.",
-  ],
-  [
-    "Delivery route optimization",
-    "Select to-ship orders with delivery pins and compute the shortest route from the store, with road distances, travel-time savings, and an offline fallback.",
-  ],
-  [
-    "Customer storefront and checkout",
-    "A branded shop with cart and a checkout that places a delivery pin on the map for the exact delivery point.",
+    "Sales and inventory management",
+    "A centralized personnel workspace manages product stock and restock thresholds, processes customer transactions, and turns sales data into analytics for inventory decisions.",
   ],
 ] as const;
 
@@ -201,9 +189,6 @@ describe("Capstone e-commerce demo case study", () => {
       "H2",
       "H2",
       "H2",
-      "H3",
-      "H3",
-      "H3",
       "H3",
       "H3",
       "H3",
