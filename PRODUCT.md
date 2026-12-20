@@ -73,8 +73,9 @@ JavaScript for its primary content.
 - Inventory & Project Tracking System case study with role, problem, solution,
   QR features, outcomes, and three screenshots in `public/images/projects/`.
 - Public demo: `https://mmc-project-tracking-demo.vercel.app`.
-- Capstone e-commerce demo case study with overview, features, and honest
-  placeholder visuals pending approved screenshots.
+- Capstone e-commerce demo case study with role, problem, solution, features,
+  outcomes, and three approved screenshots of the storefront, dashboard, and
+  route optimization screen.
 - Public demo: `https://capstone-e-commerce-demo.vercel.app`.
 - Public résumé PDF: `public/Ivan_Medrano_CV_Public.pdf`.
 - Professional links: GitHub (`https://github.com/IvnnM`) and LinkedIn
