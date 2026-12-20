@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { inventoryProject } from "@/data/portfolio";
+import { capstoneProject, inventoryProject } from "@/data/portfolio";
 import ProjectsPage from "./page";
 
 const FEATURED_PROJECT = {
@@ -22,80 +22,115 @@ const FEATURED_PROJECT = {
   href: "/projects/inventory-project-tracking",
 } as const;
 
+const CAPSTONE_PROJECT = {
+  title: "DKAT E-Commerce & Route Optimization Demo",
+  organization:
+    "DKAT Chlorine and Swimming Pool Supply Trading (Capstone Project)",
+  summary:
+    "A browser-only demo of my university capstone for DKAT Chlorine and Swimming Pool Supply Trading — a customer storefront with map-based delivery pinning and a personnel workspace with analytics, inventory management, and optimized delivery routing across Region IV-A.",
+  technologies: [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Bootstrap",
+    "Chart.js",
+    "Leaflet",
+    "React Router",
+  ],
+  href: "/projects/capstone-e-commerce-demo",
+} as const;
+
+const APPROVED_PROJECTS = [FEATURED_PROJECT, CAPSTONE_PROJECT] as const;
+
 function readSource(relativePath: string): string {
   return readFileSync(new URL(relativePath, import.meta.url), "utf8");
 }
 
 describe("Projects gallery", () => {
-  it("features exactly one real project", () => {
+  it("features both approved projects in gallery order", () => {
     render(<ProjectsPage />);
 
     const projectCards = screen.getAllByRole("article");
 
-    expect(projectCards).toHaveLength(1);
+    expect(projectCards).toHaveLength(2);
     expect(
       within(projectCards[0]).getByRole("heading", {
         level: 2,
         name: FEATURED_PROJECT.title,
       }),
     ).toBeInTheDocument();
-  });
-
-  it("presents the featured project's organization and concise summary", () => {
-    render(<ProjectsPage />);
-
-    const projectCard = screen.getByRole("article", {
-      name: FEATURED_PROJECT.title,
-    });
-
     expect(
-      within(projectCard).getByText(FEATURED_PROJECT.organization),
-    ).toBeInTheDocument();
-    expect(
-      within(projectCard).getByText(FEATURED_PROJECT.summary),
+      within(projectCards[1]).getByRole("heading", {
+        level: 2,
+        name: CAPSTONE_PROJECT.title,
+      }),
     ).toBeInTheDocument();
   });
 
-  it("lists the approved primary technologies", () => {
+  it("presents each project's organization and concise summary", () => {
     render(<ProjectsPage />);
 
-    const projectCard = screen.getByRole("article", {
-      name: FEATURED_PROJECT.title,
-    });
-    const technologyList = within(projectCard).getByRole("list", {
-      name: /technologies/i,
-    });
+    for (const project of APPROVED_PROJECTS) {
+      const projectCard = screen.getByRole("article", {
+        name: project.title,
+      });
 
-    expect(
-      within(technologyList)
-        .getAllByRole("listitem")
-        .map((item) => item.textContent),
-    ).toEqual(FEATURED_PROJECT.technologies);
+      expect(
+        within(projectCard).getByText(project.organization),
+      ).toBeInTheDocument();
+      expect(
+        within(projectCard).getByText(project.summary),
+      ).toBeInTheDocument();
+    }
   });
 
-  it("links to the detailed internal case study", () => {
+  it("lists the approved primary technologies for each project", () => {
     render(<ProjectsPage />);
 
-    const caseStudyLink = screen.getByRole("link", {
-      name: `Read the case study for ${FEATURED_PROJECT.title}`,
-    });
+    for (const project of APPROVED_PROJECTS) {
+      const projectCard = screen.getByRole("article", {
+        name: project.title,
+      });
+      const technologyList = within(projectCard).getByRole("list", {
+        name: /technologies/i,
+      });
 
-    expect(caseStudyLink).toHaveAttribute("href", FEATURED_PROJECT.href);
-    expect(caseStudyLink.getAttribute("href")).not.toMatch(/^https?:/);
+      expect(
+        within(technologyList)
+          .getAllByRole("listitem")
+          .map((item) => item.textContent),
+      ).toEqual(project.technologies);
+    }
   });
 
-  it("shows the approved demo link and keeps other links internal", () => {
+  it("links each project to its detailed internal case study", () => {
     render(<ProjectsPage />);
 
-    expect(screen.getAllByRole("article")).toHaveLength(1);
+    for (const project of APPROVED_PROJECTS) {
+      const caseStudyLink = screen.getByRole("link", {
+        name: `Read the case study for ${project.title}`,
+      });
 
-    const demoLink = screen.getByRole("link", {
-      name: `Live demo for ${FEATURED_PROJECT.title}`,
-    });
+      expect(caseStudyLink).toHaveAttribute("href", project.href);
+      expect(caseStudyLink.getAttribute("href")).not.toMatch(/^https?:/);
+    }
+  });
 
-    expect(demoLink.getAttribute("href")).toBe(inventoryProject.demoUrl);
-    expect(demoLink).toHaveAttribute("target", "_blank");
-    expect(demoLink).toHaveAttribute("rel", "noreferrer noopener");
+  it("shows the approved demo links and keeps other links internal", () => {
+    render(<ProjectsPage />);
+
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+
+    for (const project of [inventoryProject, capstoneProject]) {
+      const demoLink = screen.getByRole("link", {
+        name: `Live demo for ${project.title}`,
+      });
+
+      expect(demoLink.getAttribute("href")).toBe(project.demoUrl);
+      expect(demoLink).toHaveAttribute("target", "_blank");
+      expect(demoLink).toHaveAttribute("rel", "noreferrer noopener");
+    }
+
     expect(
       screen.queryByRole("button", { name: /coming soon/i }),
     ).not.toBeInTheDocument();
@@ -103,12 +138,15 @@ describe("Projects gallery", () => {
       screen.queryByRole("link", { name: /github/i }),
     ).not.toBeInTheDocument();
 
-    for (const link of screen.getAllByRole("link")) {
-      if (link === demoLink) {
-        continue;
-      }
+    const approvedHrefs = new Set([
+      inventoryProject.demoUrl ?? "",
+      capstoneProject.demoUrl ?? "",
+      FEATURED_PROJECT.href,
+      CAPSTONE_PROJECT.href,
+    ]);
 
-      expect(link).toHaveAttribute("href", FEATURED_PROJECT.href);
+    for (const link of screen.getAllByRole("link")) {
+      expect(approvedHrefs.has(link.getAttribute("href") ?? "")).toBe(true);
     }
   });
 
@@ -121,6 +159,8 @@ describe("Projects gallery", () => {
 
     expect(headings.map((heading) => heading.tagName)).toEqual([
       "H1",
+      "H2",
+      "H3",
       "H2",
       "H3",
     ]);

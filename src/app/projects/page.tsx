@@ -45,11 +45,12 @@ export default function ProjectsPage() {
         </header>
 
         <div className="mt-10 flex flex-col gap-6 sm:mt-12">
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <ProjectCard
               key={project.slug}
               project={project}
               image={projectImages[project.slug]}
+              index={index}
             />
           ))}
         </div>

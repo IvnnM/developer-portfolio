@@ -24,6 +24,7 @@ Present a professional, accessible, and responsive portfolio for a Full-Stack De
 | `/experience` | Experience timeline (newest first) |
 | `/projects` | Projects gallery |
 | `/projects/inventory-project-tracking` | Detailed case study |
+| `/projects/capstone-e-commerce-demo` | Capstone e-commerce demo case study |
 | `/contact` | Contact (email, GitHub, LinkedIn, copy-to-clipboard) |
 | `/resume` | Résumé (web résumé with public PDF download) |
 
@@ -42,7 +43,8 @@ All portfolio content lives in `src/data/portfolio.ts`. Types and data are co-lo
 
 - `aboutParagraphs`, `education`, `skillCategories`
 - `experience`
-- `projects`, `inventoryProject`, `inventoryProjectTrackingCaseStudy`
+- `projects`, `inventoryProject`, `capstoneProject`
+- `inventoryProjectTrackingCaseStudy`, `capstoneCaseStudy`
 
 Edit the typed arrays/objects in that file to update content. Keep changes consistent with the existing types and tests. Approved portfolio content must not be silently altered.
 
