@@ -137,7 +137,7 @@ export default function Home() {
                     <div className="aspect-[4/3] overflow-hidden border border-paper-ink bg-paper">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src="/images/projects/inventory-dashboard.png"
+                        src="/images/projects/inventory-project-tracking/dashboard.png"
                         alt="Inventory & Project Tracking System dashboard showing portfolio totals, status breakdown, recent deliveries, and a school map."
                         width={1920}
                         height={2628}

@@ -52,6 +52,7 @@ duplicating copy in tests or components.
 | `/experience` | Server | Newest-first experience timeline with roles, companies, periods, achievements |
 | `/projects` | Server | Data-driven project cards; one featured project; live demo control; internal case-study link |
 | `/projects/inventory-project-tracking` | Server | Full case study: preview, role, problem, solution, features, outcomes, breadcrumb, demo control |
+| `/projects/capstone-e-commerce-demo` | Server | Full capstone case study: preview, role, problem, solution, features, outcomes, breadcrumb, demo control |
 | `/contact` | Client | Public email, GitHub, LinkedIn, copy-to-clipboard with status feedback |
 | `/resume` | Server | Name/title, summary, experience, skills, education, public PDF download |
 
@@ -75,7 +76,7 @@ Every page must:
 - `CaseStudyItem`: title and description.
 - `ProjectPreview`: case-study item with a stable preview id and optional local
   screenshot metadata.
-- `InventoryCaseStudy`: role, problem, solution, features, outcomes, previews.
+- `CaseStudy`: role, problem, solution, features, outcomes, previews. Shared by the inventory and capstone case studies.
 
 Invariants enforced by tests:
 
@@ -106,7 +107,7 @@ in the case-study header after the technology list.
 ### Project previews
 
 - Approved screenshots live in `public/images/projects/` and are referenced with
-  root-relative paths such as `/images/projects/inventory-scan.png`.
+  root-relative paths under project folders such as `/images/projects/inventory-project-tracking/inventory-scan.png`.
 - A `ProjectPreview` may include an `image` object with `src`, descriptive
   `alt`, and intrinsic `width` and `height`.
 - Previews with an image render the screenshot with a `Project screenshot` label.
@@ -199,6 +200,7 @@ unavailable.
 | `src/app/experience/page.test.tsx` | Timeline order, role/company/period/achievement rendering |
 | `src/app/projects/page.test.tsx` | One real project, technologies, demo state, internal case-study link, accessible structure |
 | `src/app/projects/inventory-project-tracking/page.test.tsx` | Every approved case-study section, approved screenshots, remaining placeholder, demo state, internal links, no invented claims |
+| `src/app/projects/capstone-e-commerce-demo/page.test.tsx` | Every approved case-study section, live-demo screenshots, demo control, internal links, no invented claims |
 | `src/app/contact/page.test.tsx` | Public contact destinations, safe external links, clipboard success/error/unavailable states |
 | `src/app/resume/page.test.tsx` | Summary, experience, skills, education, PDF download, PDF file integrity, no phone number |
 | `src/components/layout/*.test.tsx` | Header navigation, mobile menu behavior, skip link, footer social links |
@@ -274,7 +276,7 @@ Manual checks before deployment:
 
 The project is accepted when:
 
-- All seven routes render the approved content and structure.
+- All eight routes render the approved content and structure.
 - All automated quality gates pass.
 - No console errors occur during tests or production build.
 - Theme choice, system preference, and fallback behavior work as specified.

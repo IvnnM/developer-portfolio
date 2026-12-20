@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { inventoryProject } from "@/data/portfolio";
+import { capstoneProject, inventoryProject } from "@/data/portfolio";
 import ProjectCard from "./ProjectCard";
 
 describe("ProjectCard", () => {
@@ -41,6 +41,25 @@ describe("ProjectCard", () => {
         name: `Live demo for ${projectWithoutDemo.title} coming soon`,
       }),
     ).toBeDisabled();
+  });
+
+  it("numbers each card by its position", () => {
+    render(
+      <>
+        <ProjectCard project={inventoryProject} index={0} />
+        <ProjectCard project={capstoneProject} index={1} />
+      </>,
+    );
+
+    const inventoryCard = screen.getByRole("article", {
+      name: inventoryProject.title,
+    });
+    const capstoneCard = screen.getByRole("article", {
+      name: capstoneProject.title,
+    });
+
+    expect(within(inventoryCard).getByText("01")).toBeInTheDocument();
+    expect(within(capstoneCard).getByText("02")).toBeInTheDocument();
   });
 
   it("shows the demo link and keeps the case study link when a URL exists", () => {

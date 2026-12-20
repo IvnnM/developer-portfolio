@@ -40,11 +40,11 @@ export type ProjectPreviewImage = {
 };
 
 export type ProjectPreview = CaseStudyItem & {
-  id: "dashboard" | "inventory-scan" | "delivery-confirmation";
+  id: string;
   image?: ProjectPreviewImage;
 };
 
-export type InventoryCaseStudy = {
+export type CaseStudy = {
   role: {
     intro: readonly string[];
     contributions: readonly string[];
@@ -195,10 +195,185 @@ export const inventoryProject: Project = {
   ],
 };
 
-// Add future approved projects here so the projects page remains data-driven.
-export const projects: readonly Project[] = [inventoryProject];
+export const capstoneProject: Project = {
+  slug: "capstone-e-commerce-demo",
+  title: "E-Commerce & Route Optimization Demo",
+  organization:
+    "DKAT Chlorine and Swimming Pool Supply Trading (Capstone Project)",
+  summary:
+    "A browser-only demo of my university capstone for DKAT Chlorine and Swimming Pool Supply Trading — a customer storefront with map-based delivery pinning and a personnel workspace with analytics, inventory management, and optimized delivery routing across Region IV-A.",
+  demoUrl: "https://capstone-e-commerce-demo.vercel.app",
+  technologies: [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Bootstrap",
+    "Chart.js",
+    "Leaflet",
+    "React Router",
+  ],
+};
 
-export const inventoryProjectTrackingCaseStudy: InventoryCaseStudy = {
+// Add future approved projects here so the projects page remains data-driven.
+export const projects: readonly Project[] = [inventoryProject, capstoneProject];
+
+export const capstoneCaseStudy: CaseStudy = {
+  role: {
+    intro: [
+      "DKAT Chlorine and Swimming Pool Supply Trading is a swimming pool supplies business serving customers across Region IV-A. For my university capstone, I worked with the business to replace its manual sales and inventory workflows with a centralized web system.",
+      "Development was solely mine on a three-person team: I owned the system end to end — gathering requirements with the business, implementing the full stack, building the GIS-based mapping and route features, testing, and deployment — while my teammates prepared the project's documentation.",
+    ],
+    contributions: [
+      "Gathering the business requirements and translating manual workflows into system processes.",
+      "Building the full-stack web application covering both the personnel and customer-facing sides.",
+      "Implementing sales analytics and GIS-based demand mapping across the five provinces of Region IV-A.",
+      "Implementing GIS-based delivery route optimization for multi-stop deliveries.",
+      "Assessing the system against ISO 25010 quality requirements and testing it with the business.",
+      "Rebuilding the project as a public browser-only demo so the complete workflow can be tried without a backend.",
+    ],
+  },
+  problem: {
+    intro: [
+      "DKAT recorded orders and inventory manually, so day-to-day operations depended on paper records and repeated manual encoding.",
+      "Deliveries were planned without a mapping tool, making it hard to judge visit order, travel time, and cost across a service area spanning five provinces.",
+    ],
+    challenges: [
+      {
+        title: "Manual order records",
+        description:
+          "Every sale was recorded by hand, which slowed daily work and made records easy to get wrong.",
+      },
+      {
+        title: "Limited inventory insight",
+        description:
+          "Sales performance and stock levels were hard to see in one place, making overstock and mismatches with customer needs difficult to avoid.",
+      },
+      {
+        title: "No geographic view of demand",
+        description:
+          "Demand across Batangas, Cavite, Laguna, Quezon, and Rizal was invisible on a map, so inventory distribution could not be planned by location.",
+      },
+      {
+        title: "Unplanned delivery routing",
+        description:
+          "Multi-stop deliveries were sequenced by intuition, driving up travel time and operating costs.",
+      },
+    ],
+    closing:
+      "The business needed one system that could centralize sales and inventory data, show demand geographically, and plan deliveries intelligently.",
+  },
+  solution: {
+    intro: [
+      "The capstone delivered a sales and inventory management system that integrates prescriptive analytics with Geographic Information Systems (GIS), built around DKAT's real operations across Region IV-A.",
+      "It centralizes sales, inventory, and delivery data, then turns that data into actionable views: sales performance, geographic demand, and optimized delivery routes.",
+    ],
+    qrIntro: "Two GIS-driven capabilities anchored the solution:",
+    qrFeatures: [
+      {
+        title: "GIS demand and revenue mapping",
+        description:
+          "The system maps demand across the five provinces, helping the business tailor inventory distribution to high-demand areas and forecast where growth will come from.",
+      },
+      {
+        title: "GIS-based route optimization",
+        description:
+          "Delivery stops are sequenced into an efficient route, reducing travel time and operating costs while keeping deliveries reliable.",
+      },
+    ],
+    closing:
+      "The system fused DKAT's static records with dynamic, actionable analytics, changing the daily workflow from manual encoding to real-time data management.",
+  },
+  features: [
+    {
+      title: "GIS demand and revenue mapping",
+      description:
+        "The system maps revenue and demand across Batangas, Cavite, Laguna, Quezon, and Rizal, helping the business tailor inventory distribution and see high-demand areas by location.",
+    },
+    {
+      title: "GIS-based route optimization",
+      description:
+        "To-ship delivery stops are sequenced into an efficient route with road geometry, reducing travel time and operating costs while keeping deliveries reliable.",
+    },
+    {
+      title: "Sales and inventory management",
+      description:
+        "A centralized personnel workspace manages product stock and restock thresholds, processes customer transactions, and turns sales data into analytics for inventory decisions.",
+    },
+  ],
+  outcomes: {
+    intro:
+      "The capstone's conclusions tie the system directly to how DKAT works today: manual workflows replaced by real-time data management, with analytics and GIS guiding inventory and delivery decisions.",
+    improvements: [
+      {
+        title: "Real-time data management",
+        description:
+          "Replacing manual records changed the daily workflow: data became current and shareable instead of reconstructed from paper.",
+      },
+      {
+        title: "Fewer errors and lower costs",
+        description:
+          "The study credits the integration with minimizing errors and delivering cost savings across sales and inventory operations.",
+      },
+      {
+        title: "Location-aware inventory decisions",
+        description:
+          "Mapping geographic demand let the business tailor inventory distribution to high-demand areas and avoid excess stock in low-demand ones.",
+      },
+      {
+        title: "Faster, more reliable deliveries",
+        description:
+          "Route optimization with GIS reduced travel time and operating costs, improving service reliability and customer satisfaction.",
+      },
+      {
+        title: "Validated quality",
+        description:
+          "The system was assessed against ISO 25010 requirements — functional adequacy, performance, usability, and security — validating its reliability and effectiveness.",
+      },
+    ],
+    closing:
+      "The capstone concluded that fusing static records with dynamic, actionable analytics sets a standard other businesses can replicate — and the public demo lets you walk through that workflow yourself.",
+  },
+  previews: [
+    {
+      id: "storefront",
+      title: "Customer storefront preview",
+      description:
+        "The DKAT Store catalog with cart and checkout, from the public demo.",
+      image: {
+        src: "/images/projects/capstone-e-commerce-demo/storefront.png",
+        alt: "DKAT Store customer storefront showing the pool supplies catalog, prices, stock levels, cart, and active customer role.",
+        width: 1905,
+        height: 1825,
+      },
+    },
+    {
+      id: "dashboard",
+      title: "Personnel dashboard preview",
+      description:
+        "Stat cards, sales trend, revenue map, and low-stock items, from the public demo.",
+      image: {
+        src: "/images/projects/capstone-e-commerce-demo/dashboard.png",
+        alt: "DKAT personnel dashboard showing transaction and revenue totals, sales trend, provincial revenue, top products, low-stock items, and the Region IV-A revenue map.",
+        width: 1905,
+        height: 1928,
+      },
+    },
+    {
+      id: "route",
+      title: "Route optimization preview",
+      description:
+        "Numbered delivery stops and the optimized route on the map, from the public demo.",
+      image: {
+        src: "/images/projects/capstone-e-commerce-demo/route.png",
+        alt: "DKAT personnel route optimization screen showing four selected Region IV-A delivery stops and an interactive delivery route map.",
+        width: 1920,
+        height: 1080,
+      },
+    },
+  ],
+};
+
+export const inventoryProjectTrackingCaseStudy: CaseStudy = {
   role: {
     intro: [
       "I took ownership of an existing, partially developed Inventory & Project Tracking System and was responsible for completing its development, testing, refinement, and deployment.",
@@ -316,7 +491,7 @@ export const inventoryProjectTrackingCaseStudy: InventoryCaseStudy = {
       description:
         "Branch portfolio overview with project totals, delivery status, and a school map.",
       image: {
-        src: "/images/projects/inventory-dashboard.png",
+        src: "/images/projects/inventory-project-tracking/dashboard.png",
         alt: "PhilGEPS Tracker dashboard showing portfolio totals, status breakdown, recent deliveries, and a school map.",
         width: 1920,
         height: 2628,
@@ -328,7 +503,7 @@ export const inventoryProjectTrackingCaseStudy: InventoryCaseStudy = {
       description:
         "Package retrieval and stock transaction entry through QR scanning.",
       image: {
-        src: "/images/projects/inventory-scan.png",
+        src: "/images/projects/inventory-project-tracking/inventory-scan.png",
         alt: "PhilGEPS Tracker package QR scan screen showing a camera scanner and a stock transaction form.",
         width: 1920,
         height: 1366,
@@ -340,7 +515,7 @@ export const inventoryProjectTrackingCaseStudy: InventoryCaseStudy = {
       description:
         "Delivery records and the generated QR link used for recipient delivery confirmation.",
       image: {
-        src: "/images/projects/delivery-confirmation.png",
+        src: "/images/projects/inventory-project-tracking/delivery-confirmation.png",
         alt: "PhilGEPS Tracker delivery records screen showing a delivery confirmation QR code.",
         width: 1920,
         height: 1282,

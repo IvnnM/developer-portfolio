@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import ProjectCard from "@/components/projects/ProjectCard";
 import {
+  capstoneCaseStudy,
+  capstoneProject,
   inventoryProject,
   inventoryProjectTrackingCaseStudy,
   projects,
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
 
 const projectImages: Record<string, ProjectPreviewImage | undefined> = {
   [inventoryProject.slug]: inventoryProjectTrackingCaseStudy.previews[0].image,
+  [capstoneProject.slug]: capstoneCaseStudy.previews[0].image,
 };
 
 export default function ProjectsPage() {
@@ -45,11 +48,12 @@ export default function ProjectsPage() {
         </header>
 
         <div className="mt-10 flex flex-col gap-6 sm:mt-12">
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <ProjectCard
               key={project.slug}
               project={project}
               image={projectImages[project.slug]}
+              index={index}
             />
           ))}
         </div>

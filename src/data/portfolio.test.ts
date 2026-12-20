@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   aboutParagraphs,
+  capstoneCaseStudy,
+  capstoneProject,
   education,
   experience,
   inventoryProject,
@@ -80,6 +82,55 @@ describe("portfolio content invariants", () => {
     );
   });
 
+  it("registers the capstone e-commerce demo project", () => {
+    expect(projects).toContain(capstoneProject);
+    expect(capstoneProject.slug).toBe("capstone-e-commerce-demo");
+    expect(capstoneProject.title).toBe(
+      "E-Commerce & Route Optimization Demo",
+    );
+    expect(capstoneProject.organization).toBe(
+      "DKAT Chlorine and Swimming Pool Supply Trading (Capstone Project)",
+    );
+    expect(capstoneProject.technologies.length).toBeGreaterThan(0);
+  });
+
+  it("publishes the approved demo URL for the capstone project", () => {
+    expect(capstoneProject.demoUrl).toBe(
+      "https://capstone-e-commerce-demo.vercel.app",
+    );
+  });
+
+  it("provides the complete case study for the capstone project", () => {
+    expect(capstoneCaseStudy.role.intro.length).toBeGreaterThan(0);
+    expect(capstoneCaseStudy.role.contributions.length).toBeGreaterThan(0);
+    expect(capstoneCaseStudy.problem.challenges.length).toBeGreaterThan(0);
+    expect(capstoneCaseStudy.solution.qrFeatures.length).toBeGreaterThan(0);
+    expect(capstoneCaseStudy.features.length).toBeGreaterThan(0);
+    expect(capstoneCaseStudy.features).toHaveLength(3);
+    expect(capstoneCaseStudy.features.map((feature) => feature.title)).toEqual([
+      "GIS demand and revenue mapping",
+      "GIS-based route optimization",
+      "Sales and inventory management",
+    ]);
+    expect(capstoneCaseStudy.outcomes.improvements.length).toBeGreaterThan(0);
+
+    const previewIds = capstoneCaseStudy.previews.map((preview) => preview.id);
+
+    expect(previewIds).toEqual(["storefront", "dashboard", "route"]);
+
+    for (const preview of capstoneCaseStudy.previews) {
+      expect(preview.image?.src).toMatch(
+        /^\/images\/projects\/[^/]+\/[^/]+\.(png|webp|jpe?g)$/,
+      );
+      expect(preview.image?.alt.trim().length).toBeGreaterThan(0);
+      expect(preview.image?.width).toBeGreaterThan(0);
+      expect(preview.image?.height).toBeGreaterThan(0);
+      expect(
+        existsSync(join(process.cwd(), "public", preview.image?.src ?? "")),
+      ).toBe(true);
+    }
+  });
+
   it("provides the complete case study for the featured project", () => {
     const caseStudy = inventoryProjectTrackingCaseStudy;
 
@@ -107,7 +158,7 @@ describe("portfolio content invariants", () => {
 
     for (const preview of previewsWithImages) {
       expect(preview.image?.src).toMatch(
-        /^\/images\/projects\/[^/]+\.(png|webp|jpe?g)$/,
+        /^\/images\/projects\/[^/]+\/[^/]+\.(png|webp|jpe?g)$/,
       );
       expect(preview.image?.alt.trim().length).toBeGreaterThan(0);
       expect(preview.image?.width).toBeGreaterThan(0);

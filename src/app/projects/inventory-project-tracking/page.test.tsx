@@ -330,17 +330,17 @@ describe("Inventory & Project Tracking System case study", () => {
     const screenshots = [
       {
         title: "Inventory dashboard preview",
-        src: "/images/projects/inventory-dashboard.png",
+        src: "/images/projects/inventory-project-tracking/dashboard.png",
         alt: /dashboard showing portfolio totals/i,
       },
       {
         title: "Inventory QR scan preview",
-        src: "/images/projects/inventory-scan.png",
+        src: "/images/projects/inventory-project-tracking/inventory-scan.png",
         alt: /package qr scan screen/i,
       },
       {
         title: "Delivery confirmation preview",
-        src: "/images/projects/delivery-confirmation.png",
+        src: "/images/projects/inventory-project-tracking/delivery-confirmation.png",
         alt: /delivery records screen/i,
       },
     ] as const;
@@ -392,7 +392,7 @@ describe("Inventory & Project Tracking System case study", () => {
 
     for (const image of images) {
       expect(image.getAttribute("src")).toMatch(
-        /^\/images\/projects\/[^/]+\.(png|webp|jpe?g)$/,
+        /^\/images\/projects\/[^/]+\/[^/]+\.(png|webp|jpe?g)$/,
       );
       expect(image.getAttribute("alt")?.trim()).toBeTruthy();
     }

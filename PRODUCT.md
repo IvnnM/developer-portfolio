@@ -34,9 +34,9 @@ real operational problems, not demo-only work.
 
 ## Operating Context
 
-Visitors browse a small static site of seven routes: home, about, experience,
-projects, one project case study, contact, and résumé. The case-study route
-carries screenshots captured from the public demo. Contact happens through
+Visitors browse a small static site of eight routes: home, about, experience,
+projects, two project case studies, contact, and résumé. The inventory
+case-study route carries screenshots captured from the public demo. Contact happens through
 email, GitHub, or LinkedIn; there is no form backend. The résumé PDF is a public
 download. Theme choice is persisted, and the site is expected to work without
 JavaScript for its primary content.
@@ -73,11 +73,15 @@ JavaScript for its primary content.
 - Inventory & Project Tracking System case study with role, problem, solution,
   QR features, outcomes, and three screenshots in `public/images/projects/`.
 - Public demo: `https://mmc-project-tracking-demo.vercel.app`.
+- Capstone e-commerce demo case study with role, problem, solution, features,
+  outcomes, and three approved screenshots of the storefront, dashboard, and
+  route optimization screen.
+- Public demo: `https://capstone-e-commerce-demo.vercel.app`.
 - Public résumé PDF: `public/Ivan_Medrano_CV_Public.pdf`.
 - Professional links: GitHub (`https://github.com/IvnnM`) and LinkedIn
   (`https://www.linkedin.com/in/medrano-ivan/`).
 - Absent and not to be fabricated: testimonials, client logos, commercial
-  metrics, additional project case studies, or claims beyond the approved copy.
+  metrics, or claims beyond the approved copy.
 
 ## Product Principles
 

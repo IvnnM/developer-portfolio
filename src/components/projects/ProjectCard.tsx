@@ -7,11 +7,14 @@ import ProjectDemoLink from "./ProjectDemoLink";
 export default function ProjectCard({
   project,
   image,
+  index = 0,
 }: {
   project: Project;
   image?: ProjectPreviewImage;
+  index?: number;
 }) {
   const titleId = `project-${project.slug}-title`;
+  const ordinal = String(index + 1).padStart(2, "0");
 
   return (
     <article
@@ -55,7 +58,7 @@ export default function ProjectCard({
               aria-hidden="true"
               className="font-display text-[2.4rem] font-normal leading-[0.8] tracking-[-0.04em] text-brand"
             >
-              01
+              {ordinal}
             </span>
             <div className="min-w-0">
               <h2
