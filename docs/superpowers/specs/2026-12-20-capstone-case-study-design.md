@@ -204,7 +204,7 @@ Until a screenshot is approved, its preview ships as the honest placeholder.
 - `src/data/portfolio.test.ts` — full case-study invariants for the capstone
   (non-empty role/problem/solution/outcomes, unique preview ids, local image
   paths that exist).
-- `public/images/projects/` — three approved demo screenshots.
+- `public/images/projects/capstone-e-commerce-demo/` — three approved demo screenshots.
 - `specs.md`, `PRODUCT.md` — route description, test matrix, evidence list.
 
 ## Left to the builder

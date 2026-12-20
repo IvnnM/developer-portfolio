@@ -114,7 +114,7 @@ describe("portfolio content invariants", () => {
 
     for (const preview of capstoneCaseStudy.previews) {
       expect(preview.image?.src).toMatch(
-        /^\/images\/projects\/[^/]+\.(png|webp|jpe?g)$/,
+        /^\/images\/projects\/[^/]+\/[^/]+\.(png|webp|jpe?g)$/,
       );
       expect(preview.image?.alt.trim().length).toBeGreaterThan(0);
       expect(preview.image?.width).toBeGreaterThan(0);
@@ -152,7 +152,7 @@ describe("portfolio content invariants", () => {
 
     for (const preview of previewsWithImages) {
       expect(preview.image?.src).toMatch(
-        /^\/images\/projects\/[^/]+\.(png|webp|jpe?g)$/,
+        /^\/images\/projects\/[^/]+\/[^/]+\.(png|webp|jpe?g)$/,
       );
       expect(preview.image?.alt.trim().length).toBeGreaterThan(0);
       expect(preview.image?.width).toBeGreaterThan(0);

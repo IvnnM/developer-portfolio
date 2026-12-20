@@ -19,17 +19,17 @@ describe("ProjectVisualPlaceholder", () => {
   it.each([
     {
       id: "dashboard",
-      src: "/images/projects/inventory-dashboard.png",
+      src: "/images/projects/inventory-project-tracking/dashboard.png",
       alt: /dashboard showing portfolio totals/i,
     },
     {
       id: "inventory-scan",
-      src: "/images/projects/inventory-scan.png",
+      src: "/images/projects/inventory-project-tracking/inventory-scan.png",
       alt: /package qr scan screen/i,
     },
     {
       id: "delivery-confirmation",
-      src: "/images/projects/delivery-confirmation.png",
+      src: "/images/projects/inventory-project-tracking/delivery-confirmation.png",
       alt: /delivery records screen/i,
     },
   ])("renders the $id screenshot with its description", ({ id, src, alt }) => {

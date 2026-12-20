@@ -355,7 +355,7 @@ export const capstoneCaseStudy: CaseStudy = {
       description:
         "The DKAT Store catalog with cart and checkout, from the public demo.",
       image: {
-        src: "/images/projects/capstone-storefront.png",
+        src: "/images/projects/capstone-e-commerce-demo/storefront.png",
         alt: "DKAT Store customer storefront showing the pool supplies catalog, prices, stock levels, cart, and active customer role.",
         width: 1905,
         height: 1825,
@@ -367,7 +367,7 @@ export const capstoneCaseStudy: CaseStudy = {
       description:
         "Stat cards, sales trend, revenue map, and low-stock items, from the public demo.",
       image: {
-        src: "/images/projects/capstone-dashboard.png",
+        src: "/images/projects/capstone-e-commerce-demo/dashboard.png",
         alt: "DKAT personnel dashboard showing transaction and revenue totals, sales trend, provincial revenue, top products, low-stock items, and the Region IV-A revenue map.",
         width: 1905,
         height: 1928,
@@ -379,7 +379,7 @@ export const capstoneCaseStudy: CaseStudy = {
       description:
         "Numbered delivery stops and the optimized route on the map, from the public demo.",
       image: {
-        src: "/images/projects/capstone-route.png",
+        src: "/images/projects/capstone-e-commerce-demo/route.png",
         alt: "DKAT personnel route optimization screen showing four selected Region IV-A delivery stops and an interactive delivery route map.",
         width: 1920,
         height: 1080,
@@ -506,7 +506,7 @@ export const inventoryProjectTrackingCaseStudy: CaseStudy = {
       description:
         "Branch portfolio overview with project totals, delivery status, and a school map.",
       image: {
-        src: "/images/projects/inventory-dashboard.png",
+        src: "/images/projects/inventory-project-tracking/dashboard.png",
         alt: "PhilGEPS Tracker dashboard showing portfolio totals, status breakdown, recent deliveries, and a school map.",
         width: 1920,
         height: 2628,
@@ -518,7 +518,7 @@ export const inventoryProjectTrackingCaseStudy: CaseStudy = {
       description:
         "Package retrieval and stock transaction entry through QR scanning.",
       image: {
-        src: "/images/projects/inventory-scan.png",
+        src: "/images/projects/inventory-project-tracking/inventory-scan.png",
         alt: "PhilGEPS Tracker package QR scan screen showing a camera scanner and a stock transaction form.",
         width: 1920,
         height: 1366,
@@ -530,7 +530,7 @@ export const inventoryProjectTrackingCaseStudy: CaseStudy = {
       description:
         "Delivery records and the generated QR link used for recipient delivery confirmation.",
       image: {
-        src: "/images/projects/delivery-confirmation.png",
+        src: "/images/projects/inventory-project-tracking/delivery-confirmation.png",
         alt: "PhilGEPS Tracker delivery records screen showing a delivery confirmation QR code.",
         width: 1920,
         height: 1282,

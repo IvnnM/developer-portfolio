@@ -306,7 +306,7 @@ describe("Capstone e-commerce demo case study", () => {
 
     for (const image of images) {
       expect(image.getAttribute("src")).toMatch(
-        /^\/images\/projects\/capstone-(storefront|dashboard|route)\.png$/,
+        /^\/images\/projects\/capstone-e-commerce-demo\/(storefront|dashboard|route)\.png$/,
       );
       expect(image.getAttribute("alt")?.trim()).toBeTruthy();
     }

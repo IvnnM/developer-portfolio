@@ -69,7 +69,7 @@ git commit -m "feat(projects): add full capstone case study"
 ### Task 2: Screenshots from the live demo
 
 **Files:**
-- Create: `public/images/projects/capstone-storefront.png`, `capstone-dashboard.png`, `capstone-route.png`
+- Create: `public/images/projects/capstone-e-commerce-demo/storefront.png`, `capstone-dashboard.png`, `capstone-route.png`
 - Modify: `src/data/portfolio.ts` (add `image` metadata to the 3 previews)
 - Modify: `src/data/portfolio.test.ts`, `src/app/projects/capstone-e-commerce-demo/page.test.tsx` (flip placeholder assertions to screenshot assertions)
 

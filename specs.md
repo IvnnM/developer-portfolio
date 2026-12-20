@@ -107,7 +107,7 @@ in the case-study header after the technology list.
 ### Project previews
 
 - Approved screenshots live in `public/images/projects/` and are referenced with
-  root-relative paths such as `/images/projects/inventory-scan.png`.
+  root-relative paths under project folders such as `/images/projects/inventory-project-tracking/inventory-scan.png`.
 - A `ProjectPreview` may include an `image` object with `src`, descriptive
   `alt`, and intrinsic `width` and `height`.
 - Previews with an image render the screenshot with a `Project screenshot` label.
