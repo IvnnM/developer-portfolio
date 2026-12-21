@@ -86,9 +86,6 @@ export default function SiteHeader() {
           <span className="block font-sans text-xs font-semibold uppercase tracking-[0.22em] transition-colors group-hover:text-brand">
             Ivan Medrano
           </span>
-          <span className="mt-1.5 block font-mono text-xs uppercase tracking-[0.15em] text-muted">
-            Full-stack developer
-          </span>
         </Link>
 
         {/* Desktop navigation */}
