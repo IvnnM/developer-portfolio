@@ -60,13 +60,22 @@ npm run typecheck     # TypeScript strict check
 npm test              # Unit/component tests
 npm run test:coverage # Coverage report and thresholds
 npm run build         # Production build + static export to out/
+npm run preview       # wrangler dev serving out/ locally
+npm run deploy        # build then deploy to Cloudflare Workers (requires Cloudflare auth)
 ```
 
 For watch mode: `npm run test:watch`.
 
-## Static export overview
+## Deployment
 
-`next.config.ts` sets `output: "export"`. `npm run build` emits a fully static site to `out/`. The site is designed for static hosting with clean URLs; verify the chosen host resolves extensionless routes or configure the required fallback (see `specs.md`).
+`next.config.ts` sets `output: "export"`. `npm run build` emits a fully static site to `out/`.
+
+The site is deployed to Cloudflare Workers as static assets via `wrangler.jsonc`, which serves `./out` with clean URLs (auto trailing-slash handling) and a 404 page for missing routes; no host-level rewrite config is needed. The résumé PDF (`public/Ivan_Medrano_CV_Public.pdf`) and project screenshots are served from the same origin as static assets — no R2 bucket is used.
+
+```bash
+npm run preview   # wrangler dev serving out/ locally
+npm run deploy    # npm run build && wrangler deploy (requires Cloudflare auth; run `wrangler login` first)
+```
 
 ## Documentation
 

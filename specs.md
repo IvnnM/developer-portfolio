@@ -265,11 +265,16 @@ Manual checks before deployment:
 
 - `next.config.ts` uses `output: "export"`.
 - `npm run build` writes the static site to `out/`.
-- Hosting must serve clean URLs; configure rewrites or `.html` fallback if the
-  host does not resolve extensionless paths automatically.
+- The site is deployed to Cloudflare Workers as static assets via
+  `wrangler.jsonc`, which serves `./out` with clean URLs (auto trailing-slash
+  handling) and a 404 page for missing routes; no host-level rewrite config is
+  needed.
 - Assets in `public/` are copied as-is. The résumé PDF is
   `public/Ivan_Medrano_CV_Public.pdf`; approved project screenshots live in
-  `public/images/projects/`.
+  `public/images/projects/`. The PDF is served from the same origin (no R2).
+- `npm run preview` runs `wrangler dev` locally against `out/`;
+  `npm run deploy` builds then deploys to Cloudflare Workers (requires Cloudflare
+  auth via `wrangler login`).
 - No environment variables are required.
 
 ## 12. Acceptance criteria
@@ -292,7 +297,7 @@ The project is accepted when:
   testing.
 - No Playwright suite exists yet. Add one before relying on layout or animation
   behavior in production.
-- Static hosts differ in clean-URL behavior; verify the chosen host explicitly.
+- Clean URLs and 404 handling are managed by `wrangler.jsonc` on Cloudflare Workers.
 - The PDF is checked for format and page markers, not visual layout.
 - Clipboard behavior depends on browser permissions; the UI handles denial but
   cannot bypass it.
